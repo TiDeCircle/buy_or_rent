@@ -17,7 +17,7 @@ const math = slice('const fmt=', 'return {maxPay,limit,need,cls,txt};\n}');
 const ctx = vm.createContext({});
 vm.runInContext(
   `${defs}\nlet state={...DEF};\n${math}\n` +
-  'globalThis.M={DEF,PCT,pmt,calc,simulate,payoff,baseInterest,verdictOf,afford,' +
+  'globalThis.M={DEF,PCT,pmt,calc,simulate,payoff,baseInterest,verdictOf,afford,stressPay,' +
   'inputs:(over={})=>{state={...DEF,...over};return inputs();}};',
   ctx,
 );

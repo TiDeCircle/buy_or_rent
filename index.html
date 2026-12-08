@@ -376,7 +376,7 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
       <span class="group-t">ดอกเบี้ย</span>
       <div class="f"><label for="r1">ดอกเบี้ยช่วงโปรโมชัน</label><p class="hint">คอนโดใหม่ 2.5–3.5%</p><div class="inp"><input id="r1" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
       <div class="f"><label for="promoY">โปรโมชันกี่ปี</label><p class="hint">ปกติ 3 ปี</p><div class="inp"><input id="promoY" inputmode="numeric" autocomplete="off"><span>ปี</span></div></div>
-      <div class="f"><label for="r2">ดอกเบี้ยหลังรีไฟแนนซ์</label><p class="hint">รีไฟแนนซ์ทุก 3 ปี</p><div class="inp"><input id="r2" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+      <div class="f"><label for="r2">ดอกเบี้ยหลังรีไฟแนนซ์</label><p class="hint" id="r2Hint">รีไฟแนนซ์ทุก 3 ปี</p><div class="inp"><input id="r2" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
       <div class="f"><label for="avgRate">ดอกเบี้ยเฉลี่ยทั้งสัญญา</label><p class="hint">ใช้คิดดอกเบี้ยที่เสียต่อเดือน</p><div class="inp"><input id="avgRate" inputmode="decimal" autocomplete="off"><span>%</span></div>
         <div class="chips" data-for="avgRate"><button type="button" class="chip" data-v="3.5">รีไฟแนนซ์ 3.5%</button><button type="button" class="chip" data-v="5">ไม่รีไฟแนนซ์ 5%</button></div></div>
     </div>
@@ -442,6 +442,7 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
     <span class="k">กู้ไหวไหม</span>
     <span class="v" id="p5Verdict" style="font-family:var(--font-display);font-weight:700;font-size:var(--text-2xl)">–</span>
     <span class="k" id="p5Line"></span>
+    <span class="k" id="p5Stress" hidden></span>
   </div>
 </section>
 
@@ -567,6 +568,8 @@ const $=id=>document.getElementById(id);
 const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
 const baht=n=>fmt(Math.round(n))+' ฿';
 const pct=(n,d=2)=>fmt(n*100,d)+'%';
+let RATES=null;
+const thDate=iso=>new Date(iso+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const money=n=>{const a=Math.abs(n); if(a>=1e6) return (n/1e6).toLocaleString('th-TH',{maximumFractionDigits:2})+' ล้าน'; return fmt(Math.round(n));};
 function pmt(r,n,pv){ if(n<=0) return 0; return r===0?pv/n:pv*r/(1-Math.pow(1+r,-n)); }
 function inputs(){const o={}; for(const k in state){o[k]=(PCT.has(k)?state[k]/100:state[k]);} return o;}
@@ -636,6 +639,11 @@ function verdictOf(I,C){
   if(I.rent<lo) return {cls:'rent',txt:'เช่าคุ้มกว่า',gap};
   return {cls:'mid',txt:gap>0?'ก้ำกึ่ง เอียงไปทางซื้อ':'ก้ำกึ่ง เอียงไปทางเช่า',gap};
 }
+function stressPay(I,rate){
+  const n=I.term*12,k=Math.min(I.promoY*12,n),loan=I.price*(1-I.down),p1=pmt(I.r1/12,n,loan); let b=loan;
+  for(let m=0;m<k;m++) b-=p1-b*I.r1/12;
+  return k<n?pmt(rate/12,n-k,b):p1;
+}
 function afford(I,C){
   const maxPay=I.income*0.4-I.debt, limit=Math.max(maxPay,0)*150, need=C.loan/150/0.4+I.debt;
   let cls,txt;
@@ -666,6 +674,11 @@ function render(){
   $('p4Line').textContent=V.gap>=0?'ซื้อเสียเงินทิ้งน้อยกว่าเช่าเดือนละ '+fmt(Math.round(V.gap))+' บาท':'ซื้อเสียเงินทิ้งมากกว่าเช่าเดือนละ '+fmt(Math.round(-V.gap))+' บาท';
   $('p5Box').className='peek '+(A.cls==='ok'?'buy':A.cls==='mid'?'mid':'rent');
   $('p5Verdict').textContent=A.cls==='bad'?'อาจกู้ไม่ผ่าน':A.cls==='mid'?'กู้ไหว แต่ตึง':'กู้ไหว';
+  if(RATES){
+    const sp=stressPay(I,RATES.mrr.avg/100), ok=sp<=A.maxPay, el=$('p5Stress');
+    el.hidden=false;
+    el.textContent='หมดโปรแล้วลอยตัวที่ MRR เฉลี่ย '+fmt(RATES.mrr.avg,2)+'% → ค่างวด '+fmt(Math.round(sp))+' ฿ · '+(ok?'ยังผ่อนไหว':'เกินที่ผ่อนได้ '+fmt(Math.round(sp-Math.max(A.maxPay,0)))+' ฿')+' (ธปท. '+thDate(RATES.period)+')';
+  }
   $('p5Line').textContent='ผ่อนได้สูงสุด '+fmt(Math.round(Math.max(A.maxPay,0)))+' ฿/เดือน · วงเงินราว '+money(A.limit)+' บาท · ต้องกู้ '+money(C.loan)+' บาท';
   // dock chip
   const chip=$('dockChip'); chip.className='verdict-chip '+V.cls;
@@ -951,6 +964,12 @@ document.addEventListener('paste',e=>{
 });
 
 fill(); render(); go(fromHash(),false);
+fetch('rates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+  if(!d||!d.mrr||!isFinite(d.mrr.avg)) return;
+  RATES=d;
+  $('r2Hint').textContent='รีไฟแนนซ์ทุก 3 ปี · ไม่รีไฟแนนซ์ = MRR '+fmt(d.mrr.min,2)+'–'+fmt(d.mrr.max,2)+'%';
+  render();
+}).catch(()=>{});
 window.__t={calc,simulate,payoff,inputs,parseListing,verdictOf,afford};
 })();
 </script>

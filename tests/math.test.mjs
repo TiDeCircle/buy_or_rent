@@ -121,3 +121,10 @@ test('known gap: day-one cash counts in the monthly cost but not in the 30-year 
     const b = M.simulate(M.inputs({ cash: 500000 }), {})[0].renter;
     assert.notEqual(a, b);
   });
+
+test('MRR stress installment re-amortizes the post-promo balance', () => {
+  const I = M.inputs(), C = M.calc(I);
+  near(M.stressPay(I, I.r2), C.payAfter, 1e-6, 'same as refinance installment at r2');
+  assert.ok(M.stressPay(I, 0.0738) > C.payAfter, 'higher floating rate → higher installment');
+  near(M.stressPay(M.inputs({ promoY: 30 }), 0.09), C.pay, 1e-9, 'no float when promo covers the term');
+});
