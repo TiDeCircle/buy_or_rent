@@ -116,7 +116,7 @@ test('affordability: 40% of income minus debt, limit = 150 × installment', () =
 });
 
 test('known gap: day-one cash counts in the monthly cost but not in the 30-year race',
-  { todo: 'fix: simulate() should start the renter with down payment + day-one cash' }, () => {
+  { todo: 'the Excel race (O46) also leaves it out: decide, then change both' }, () => {
     const a = M.simulate(M.inputs({ cash: 0 }), {})[0].renter;
     const b = M.simulate(M.inputs({ cash: 500000 }), {})[0].renter;
     assert.notEqual(a, b);

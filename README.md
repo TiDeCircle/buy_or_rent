@@ -16,4 +16,4 @@
 node --test 'tests/*.test.mjs'
 ```
 
-test ดึงฟังก์ชันคำนวณออกจาก `index.html` มารันตรงๆ (ไม่ต้องติดตั้งอะไรเพิ่ม) แล้วเทียบกับค่าอ้างอิง เช่น PMT ของ Excel และตารางผ่อนที่คิดแยกเอง GitHub Actions รันให้ทุกครั้งที่ push
+test ดึงฟังก์ชันคำนวณออกจาก `index.html` มารันตรงๆ (ไม่ต้องติดตั้งอะไรเพิ่ม) แล้วเทียบกับไฟล์ Excel ต้นฉบับ (THE MONEY GAME V7) ทุกช่องสำคัญ เก็บไว้ใน `tests/excel-golden.json` ถ้าแก้ Excel ให้รัน `python3 tests/extract_golden.py ไฟล์.xlsx` ใหม่ GitHub Actions รัน test ให้ทุกครั้งที่ push
