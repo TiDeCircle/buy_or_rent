@@ -1,0 +1,117 @@
+{
+ "source": "Bank of Thailand API · Loan Interest Rates of Commercial Banks",
+ "period": "2026-12-08",
+ "fetched": "2026-12-08T16:12:06.958Z",
+ "mrr": {
+  "min": 6.5,
+  "max": 9.6,
+  "avg": 7.3837
+ },
+ "banks": [
+  {
+   "th": "กรุงเทพ",
+   "en": "Bangkok Bank",
+   "mrr": 6.5,
+   "mlr": 6.35,
+   "mor": 6.5
+  },
+  {
+   "th": "ไทยพาณิชย์",
+   "en": "The Siam Commercial Bank",
+   "mrr": 6.575,
+   "mlr": 6.35,
+   "mor": 6.275
+  },
+  {
+   "th": "กสิกรไทย",
+   "en": "Kasikornbank",
+   "mrr": 6.58,
+   "mlr": 6.52,
+   "mor": 6.34
+  },
+  {
+   "th": "กรุงศรีอยุธยา",
+   "en": "Bank of Ayudhya",
+   "mrr": 6.67,
+   "mlr": 6.55,
+   "mor": 6.375
+  },
+  {
+   "th": "เมกะ สากลพาณิชย์",
+   "en": "Mega International Commercial Bank",
+   "mrr": 6.75,
+   "mlr": 6.5,
+   "mor": 7
+  },
+  {
+   "th": "กรุงไทย",
+   "en": "Krung Thai Bank",
+   "mrr": 6.845,
+   "mlr": 6.3,
+   "mor": 6.27
+  },
+  {
+   "th": "ทหารไทยธนชาต",
+   "en": "TMBThanachart Bank Public Company Limited",
+   "mrr": 7.105,
+   "mlr": 6.95,
+   "mor": 6.6
+  },
+  {
+   "th": "ไอซีบีซี (ไทย)",
+   "en": "Industrial and Commercial Bank of China (Thai)",
+   "mrr": 7.15,
+   "mlr": 7.075,
+   "mor": 7.075
+  },
+  {
+   "th": "ทิสโก้",
+   "en": "TISCO Bank",
+   "mrr": 7.4,
+   "mlr": 7.35,
+   "mor": 7.1
+  },
+  {
+   "th": "เกียรตินาคินภัทร",
+   "en": "Kiatnakin Phatra Bank",
+   "mrr": 7.4,
+   "mlr": 7.45,
+   "mor": 7.25
+  },
+  {
+   "th": "แห่งประเทศจีน(ไทย)",
+   "en": "Bank of China (Thai)",
+   "mrr": 7.4,
+   "mlr": 7.25,
+   "mor": 7.5
+  },
+  {
+   "th": "ยูโอบี",
+   "en": "United Overseas Bank (Thai) Company Ltd.",
+   "mrr": 8.075,
+   "mlr": 7.52,
+   "mor": 7.2
+  },
+  {
+   "th": "แลนด์ แอนด์ เฮ้าส์ ",
+   "en": "Land and Houses  Bank",
+   "mrr": 8.18,
+   "mlr": 7.225,
+   "mor": 7.3
+  },
+  {
+   "th": "ซีไอเอ็มบี ไทย",
+   "en": "CIMB  THAI  Bank",
+   "mrr": 8.525,
+   "mlr": 7.625,
+   "mor": 7.5
+  },
+  {
+   "th": "ธนาคารไทยเครดิต จำกัด (มหาชน)",
+   "en": "The Thai Credit Bank Public Company Limited",
+   "mrr": 9.6,
+   "mlr": 8.73,
+   "mor": 8.13
+  }
+ ]
+}
