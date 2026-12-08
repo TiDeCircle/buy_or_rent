@@ -1,7 +1,7 @@
 {
  "source": "Bank of Thailand API · Loan Interest Rates of Commercial Banks",
  "period": "2026-12-08",
- "fetched": "2026-12-08T16:12:06.958Z",
+ "fetched": "2026-12-08T16:39:44.015Z",
  "mrr": {
   "min": 6.5,
   "max": 9.6,
