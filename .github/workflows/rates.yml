@@ -1,0 +1,30 @@
+name: rates
+on:
+  schedule:
+    - cron: '0 8 * * 1'   # Mondays 15:00 Bangkok, after BOT's 14:00 release
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: rates
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-rates.mjs
+        env:
+          BOT_KEY_RATES: ${{ secrets.BOT_KEY_RATES }}
+      - name: Commit if changed
+        run: |
+          git add rates.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update bank loan rates from BOT ($(jq -r .period rates.json))"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "pages rebuild request failed"
+        env:
+          GH_TOKEN: ${{ github.token }}
