@@ -238,6 +238,11 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important;animation:none!important}}
 
+/* ---------- readability: labels lead, hints recede ---------- */
+.f > label{font-weight:600}
+.f .hint{opacity:.85}
+.lead{font-size:var(--text-md)}
+
 /* ---------- fit each step on one screen (desktop / tablet landscape) ---------- */
 @media (min-width:900px){
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
@@ -267,7 +272,6 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
   .card{padding:var(--space-sm) var(--space-md);gap:var(--space-sm)}
   .group{gap:10px}
   .group + .group{padding-top:var(--space-sm)}
-  .f > label{font-size:var(--text-sm)}
   .f .hint{font-size:var(--text-xs)}
   .inp input{font-size:var(--text-md);padding:5px 10px}
   .inp.big input{font-size:var(--text-lg);padding:6px 10px}
@@ -300,30 +304,30 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
   <div class="step-head">
     <span class="step-no">ขั้นที่ 1 จาก 5</span>
     <h1 id="h1" tabindex="-1">ห้องที่คุณสนใจซื้อ ราคาเท่าไหร่</h1>
-    <p class="lead">ใส่ราคาขาย ขนาด และค่าส่วนกลาง หรือวางรูปประกาศขายให้ระบบอ่านตัวเลขให้</p>
+    <p class="lead">พิมพ์เอง หรือวางรูปประกาศขายให้อ่านตัวเลขให้</p>
   </div>
-  <p class="sample-note" id="sampleNote"><span>ⓘ</span><span>ตัวเลขในช่องตอนนี้เป็นตัวอย่างจากคลิป (เพลิน เพลิน คอนโด 33 ตร.ม.) แก้เป็นของคุณได้เลย</span></p>
+  <p class="sample-note" id="sampleNote"><span>ⓘ</span><span>ตอนนี้เป็นตัวเลขตัวอย่าง แก้เป็นของคุณได้เลย</span></p>
   <div class="card">
     <label class="drop" id="dropSale" for="fileSale" tabindex="0">
       <input id="fileSale" type="file" accept="image/*" hidden>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
-      <span class="tx"><b>วางรูปประกาศขาย</b><span>กด <kbd>Ctrl</kbd>+<kbd>V</kbd> หลังคัดลอกรูป · ลากรูปมาวาง · หรือแตะเพื่อเลือกไฟล์</span></span>
+      <span class="tx"><b>วางรูปประกาศขาย</b><span><kbd>Ctrl</kbd>+<kbd>V</kbd> · ลากมาวาง · หรือแตะเลือกไฟล์</span></span>
       <img alt="" hidden>
     </label>
     <div class="ocr-status" id="statusSale" hidden></div>
     <div class="found" id="foundSale" hidden></div>
     <div class="or">หรือพิมพ์เอง</div>
     <div class="group">
-      <div class="f"><label for="price">ราคาห้อง</label><p class="hint">ราคาขายจริงหลังหักส่วนลด</p><div class="inp big"><input id="price" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
-      <div class="f"><label for="size">ขนาดห้อง</label><p class="hint">พื้นที่ใช้สอยตามสัญญา</p><div class="inp"><input id="size" inputmode="decimal" autocomplete="off"><span>ตร.ม.</span></div></div>
-      <div class="f"><label for="feeSqm">ค่าส่วนกลาง</label><p class="hint">ต่อ ตร.ม. ต่อเดือน · กรุงเทพฯ เฉลี่ยราว 50 บาท</p><div class="inp"><input id="feeSqm" inputmode="decimal" autocomplete="off"><span>฿/ตร.ม.</span></div></div>
+      <div class="f"><label for="price">ราคาห้อง</label><p class="hint">หลังหักส่วนลด</p><div class="inp big"><input id="price" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
+      <div class="f"><label for="size">ขนาดห้อง</label><p class="hint">ตามสัญญา</p><div class="inp"><input id="size" inputmode="decimal" autocomplete="off"><span>ตร.ม.</span></div></div>
+      <div class="f"><label for="feeSqm">ค่าส่วนกลาง</label><p class="hint">ต่อเดือน · กทม. เฉลี่ย ~50</p><div class="inp"><input id="feeSqm" inputmode="decimal" autocomplete="off"><span>฿/ตร.ม.</span></div></div>
     </div>
   </div>
   <div class="peek">
     <span class="k">ค่าเช่าจุดคุ้มทุนตามกฎ 5%</span>
     <span class="v" id="p1Rule">–</span>
     <span class="f-line" id="p1Formula"></span>
-    <span class="k">ถ้าค่าเช่าห้องแบบนี้แพงกว่าตัวเลขนี้ การซื้อมักคุ้มกว่า · ขั้นต่อไปจะถามค่าเช่า</span>
+    <span class="k">ค่าเช่าแพงกว่านี้ = ซื้อน่าจะคุ้มกว่า</span>
   </div>
 </section>
 
@@ -332,25 +336,25 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
   <div class="step-head">
     <span class="step-no">ขั้นที่ 2 จาก 5</span>
     <h1 id="h2" tabindex="-1">ถ้าเช่าห้องแบบเดียวกันในย่านนั้น ค่าเช่าเท่าไหร่</h1>
-    <p class="lead">ดูจากประกาศเช่าห้องขนาดใกล้กันในโครงการเดียวกันหรือละแวกนั้น ใช้ตัวเลขต่ำๆ ไว้ก่อนจะปลอดภัยกว่า</p>
+    <p class="lead">ดูประกาศห้องขนาดใกล้กันแถวนั้น ใส่ตัวเลขต่ำไว้ก่อน</p>
   </div>
   <div class="card">
     <label class="drop" id="dropRent" for="fileRent" tabindex="0">
       <input id="fileRent" type="file" accept="image/*" hidden>
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
-      <span class="tx"><b>วางรูปประกาศเช่า</b><span>กด <kbd>Ctrl</kbd>+<kbd>V</kbd> หลังคัดลอกรูป · ลากรูปมาวาง · หรือแตะเพื่อเลือกไฟล์</span></span>
+      <span class="tx"><b>วางรูปประกาศเช่า</b><span><kbd>Ctrl</kbd>+<kbd>V</kbd> · ลากมาวาง · หรือแตะเลือกไฟล์</span></span>
       <img alt="" hidden>
     </label>
     <div class="ocr-status" id="statusRent" hidden></div>
     <div class="found" id="foundRent" hidden></div>
     <div class="or">หรือพิมพ์เอง</div>
-    <div class="f"><label for="rent">ค่าเช่า</label><p class="hint">ไม่รวมค่าน้ำค่าไฟ</p><div class="inp big"><input id="rent" inputmode="numeric" autocomplete="off"><span>฿/เดือน</span></div></div>
+    <div class="f"><label for="rent">ค่าเช่า</label><p class="hint">ไม่รวมน้ำไฟ</p><div class="inp big"><input id="rent" inputmode="numeric" autocomplete="off"><span>฿/เดือน</span></div></div>
   </div>
   <div class="peek" id="p2Box">
     <span class="k">ผลเบื้องต้นตามกฎ 5%</span>
     <span class="v" id="p2Verdict" style="font-family:var(--font-display);font-weight:700">–</span>
     <span class="f-line" id="p2Line"></span>
-    <span class="k">ขั้นที่ 3–5 จะคิดละเอียดขึ้นจากเงินกู้และค่าใช้จ่ายจริงของคุณ</span>
+    <span class="k">ขั้นต่อไปจะคิดละเอียดขึ้น</span>
   </div>
 </section>
 
@@ -359,21 +363,21 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
   <div class="step-head">
     <span class="step-no">ขั้นที่ 3 จาก 5</span>
     <h1 id="h3" tabindex="-1">จะกู้ซื้อแบบไหน</h1>
-    <p class="lead">ดอกเบี้ยคือเงินที่จ่ายแล้วไม่ได้คืน ส่วนเงินต้นในค่างวดกลายเป็นส่วนของห้อง</p>
+    <p class="lead">ดอกเบี้ย = เสียทิ้ง · เงินต้น = กลายเป็นห้องของคุณ</p>
   </div>
   <div class="card">
     <div class="group">
-      <div class="f"><label for="down">เงินดาวน์</label><p class="hint">บ้านหลังแรกกู้ได้เต็ม 100% (ดาวน์ 0%)</p><div class="inp"><input id="down" inputmode="decimal" autocomplete="off"><span>%</span></div>
+      <div class="f"><label for="down">เงินดาวน์</label><p class="hint">หลังแรกกู้ได้ 100%</p><div class="inp"><input id="down" inputmode="decimal" autocomplete="off"><span>%</span></div>
         <div class="chips" data-for="down"><button type="button" class="chip" data-v="0">0%</button><button type="button" class="chip" data-v="10">10%</button><button type="button" class="chip" data-v="20">20%</button></div></div>
-      <div class="f"><label for="term">ระยะเวลากู้</label><p class="hint">อายุ 25–30 ปีกู้ได้ราว 30 ปี</p><div class="inp"><input id="term" inputmode="numeric" autocomplete="off"><span>ปี</span></div>
+      <div class="f"><label for="term">ระยะเวลากู้</label><p class="hint">อายุ 25–30 กู้ได้ ~30 ปี</p><div class="inp"><input id="term" inputmode="numeric" autocomplete="off"><span>ปี</span></div>
         <div class="chips" data-for="term"><button type="button" class="chip" data-v="20">20 ปี</button><button type="button" class="chip" data-v="30">30 ปี</button><button type="button" class="chip" data-v="35">35 ปี</button><button type="button" class="chip" data-v="40">40 ปี</button></div></div>
     </div>
     <div class="group">
       <span class="group-t">ดอกเบี้ย</span>
-      <div class="f"><label for="r1">ดอกเบี้ยช่วงโปรโมชัน</label><p class="hint">คอนโดใหม่มักได้ 2.5–3.5%</p><div class="inp"><input id="r1" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
-      <div class="f"><label for="promoY">โปรโมชันกี่ปี</label><p class="hint">ส่วนใหญ่คงที่ 3 ปีแรก แล้วลอยตัว</p><div class="inp"><input id="promoY" inputmode="numeric" autocomplete="off"><span>ปี</span></div></div>
-      <div class="f"><label for="r2">ดอกเบี้ยหลังรีไฟแนนซ์</label><p class="hint">ย้ายธนาคารหรือขอลดดอกเบี้ยกับธนาคารเดิมทุก 3 ปี</p><div class="inp"><input id="r2" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
-      <div class="f"><label for="avgRate">ดอกเบี้ยเฉลี่ยทั้งสัญญา</label><p class="hint">ใช้คิดต้นทุนจ่ายทิ้งต่อเดือน · รีไฟแนนซ์ตลอดราว 3.5% · ไม่รีไฟแนนซ์เลยราว 5%</p><div class="inp"><input id="avgRate" inputmode="decimal" autocomplete="off"><span>%</span></div>
+      <div class="f"><label for="r1">ดอกเบี้ยช่วงโปรโมชัน</label><p class="hint">คอนโดใหม่ 2.5–3.5%</p><div class="inp"><input id="r1" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+      <div class="f"><label for="promoY">โปรโมชันกี่ปี</label><p class="hint">ปกติ 3 ปี</p><div class="inp"><input id="promoY" inputmode="numeric" autocomplete="off"><span>ปี</span></div></div>
+      <div class="f"><label for="r2">ดอกเบี้ยหลังรีไฟแนนซ์</label><p class="hint">รีไฟแนนซ์ทุก 3 ปี</p><div class="inp"><input id="r2" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+      <div class="f"><label for="avgRate">ดอกเบี้ยเฉลี่ยทั้งสัญญา</label><p class="hint">ใช้คิดดอกเบี้ยที่เสียต่อเดือน</p><div class="inp"><input id="avgRate" inputmode="decimal" autocomplete="off"><span>%</span></div>
         <div class="chips" data-for="avgRate"><button type="button" class="chip" data-v="3.5">รีไฟแนนซ์ 3.5%</button><button type="button" class="chip" data-v="5">ไม่รีไฟแนนซ์ 5%</button></div></div>
     </div>
   </div>
@@ -392,15 +396,15 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
   <div class="step-head">
     <span class="step-no">ขั้นที่ 4 จาก 5</span>
     <h1 id="h4" tabindex="-1">ค่าใช้จ่ายที่เจ้าของห้องต้องจ่ายเอง</h1>
-    <p class="lead">ถ้าเช่า เจ้าของห้องจ่ายเรื่องพวกนี้แทนคุณ ถ้าซื้อ คุณต้องจ่ายเอง</p>
+    <p class="lead">เช่า = เจ้าของจ่ายให้ · ซื้อ = คุณจ่ายเอง</p>
   </div>
   <div class="card">
     <div class="group">
-      <div class="f"><label for="cash">เงินสดวันแรก</label><p class="hint">เครื่องใช้ไฟฟ้า ค่าติดแอร์ ผ้าปู ค่าขนของ · คิดเป็นค่าเสียโอกาสที่เอาเงินไปลงทุนไม่ได้</p><div class="inp"><input id="cash" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
-      <div class="f"><label for="repair">ค่าซ่อมและประกันอัคคีภัย</label><p class="hint">ล้างแอร์ เก็บเงินเปลี่ยนแอร์ น้ำอุ่น ก๊อก ทาสี · ราว 0.5% ของราคาห้องต่อปี</p><div class="inp"><input id="repair" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
-      <div class="f"><label for="tax">ภาษีที่ดินและสิ่งปลูกสร้าง</label><p class="hint">บ้านหลังหลักที่มีชื่อในทะเบียนบ้าน = 0 · ห้องที่ 2 ราว 0.02% ต่อปี</p><div class="inp"><input id="tax" inputmode="decimal" autocomplete="off"><span>฿/เดือน</span></div></div>
-      <div class="f"><label for="sell">ค่าใช้จ่ายตอนขาย</label><p class="hint">ค่าโอน ค่านายหน้า ถ้าวันหนึ่งขายห้อง</p><div class="inp"><input id="sell" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
-      <label class="check" for="freeY1"><input id="freeY1" type="checkbox"><span>โครงการฟรีค่าส่วนกลางปีแรก<small>ใช้ในตารางแข่ง 30 ปี ส่วนต้นทุนต่อเดือนยังคิดเต็มเพื่อให้เห็นต้นทุนปกติ</small></span></label>
+      <div class="f"><label for="cash">เงินสดวันแรก</label><p class="hint">เครื่องใช้ไฟฟ้า แอร์ ค่าขนของ</p><div class="inp"><input id="cash" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
+      <div class="f"><label for="repair">ค่าซ่อมและประกันอัคคีภัย</label><p class="hint">~0.5% ของราคาห้องต่อปี</p><div class="inp"><input id="repair" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+      <div class="f"><label for="tax">ภาษีที่ดินและสิ่งปลูกสร้าง</label><p class="hint">มีชื่อในทะเบียนบ้าน = 0</p><div class="inp"><input id="tax" inputmode="decimal" autocomplete="off"><span>฿/เดือน</span></div></div>
+      <div class="f"><label for="sell">ค่าใช้จ่ายตอนขาย</label><p class="hint">ค่าโอน ค่านายหน้า</p><div class="inp"><input id="sell" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+      <label class="check" for="freeY1"><input id="freeY1" type="checkbox"><span>โครงการฟรีค่าส่วนกลางปีแรก<small>คิดเฉพาะในกราฟ 30 ปี</small></span></label>
     </div>
   </div>
   <div class="peek" id="p4Box">
@@ -417,21 +421,21 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
   <div class="step-head">
     <span class="step-no">ขั้นที่ 5 จาก 5</span>
     <h1 id="h5" tabindex="-1">รายได้ของคุณ และสมมติฐานอนาคต</h1>
-    <p class="lead">ใช้เช็กว่ากู้ไหวไหม และใช้จำลองว่าใน 30 ปีใครมีเงินมากกว่า</p>
+    <p class="lead">เช็กว่ากู้ไหว และ 30 ปีใครมีเงินมากกว่า</p>
   </div>
   <div class="card">
     <div class="group">
       <span class="group-t">รายได้และหนี้</span>
-      <div class="f"><label for="income">รายได้ต่อเดือน</label><p class="hint">เงินเดือนรวมรายได้ประจำ</p><div class="inp"><input id="income" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
-      <div class="f"><label for="debt">หนี้ที่ผ่อนอยู่</label><p class="hint">ผ่อนมือถือ รถ บัตรเครดิต</p><div class="inp"><input id="debt" inputmode="numeric" autocomplete="off"><span>฿/เดือน</span></div></div>
+      <div class="f"><label for="income">รายได้ต่อเดือน</label><p class="hint">รวมรายได้ประจำ</p><div class="inp"><input id="income" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
+      <div class="f"><label for="debt">หนี้ที่ผ่อนอยู่</label><p class="hint">มือถือ รถ บัตรเครดิต</p><div class="inp"><input id="debt" inputmode="numeric" autocomplete="off"><span>฿/เดือน</span></div></div>
     </div>
     <div class="group">
       <span class="group-t">สมมติฐานระยะยาว</span>
-      <div class="f"><label for="ret">ผลตอบแทนการลงทุน</label><p class="hint">ถ้าเอาเงินส่วนต่างไปลงทุน เช่น S&amp;P 500 เฉลี่ยในอดีต 8–10% (ไม่รับประกัน)</p><div class="inp"><input id="ret" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div>
+      <div class="f"><label for="ret">ผลตอบแทนการลงทุน</label><p class="hint">ถ้าเอาเงินส่วนต่างไปลงทุน (ไม่รับประกัน)</p><div class="inp"><input id="ret" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div>
         <div class="chips" data-for="ret"><button type="button" class="chip" data-v="7">ระวัง 7%</button><button type="button" class="chip" data-v="10">10%</button></div></div>
-      <div class="f"><label for="rentG">ค่าเช่าขึ้น</label><p class="hint">ต่อปี</p><div class="inp"><input id="rentG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
-      <div class="f"><label for="feeG">ค่าส่วนกลางขึ้น</label><p class="hint">ต่อปี</p><div class="inp"><input id="feeG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
-      <div class="f"><label for="priceG">ราคาห้องเปลี่ยน</label><p class="hint">ใส่ติดลบได้ ถ้าคิดว่าราคามือสองจะลด</p><div class="inp"><input id="priceG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+      <div class="f"><label for="rentG">ค่าเช่าขึ้น</label><div class="inp"><input id="rentG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+      <div class="f"><label for="feeG">ค่าส่วนกลางขึ้น</label><div class="inp"><input id="feeG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+      <div class="f"><label for="priceG">ราคาห้องเปลี่ยน</label><p class="hint">ติดลบได้</p><div class="inp"><input id="priceG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
     </div>
   </div>
   <div class="peek" id="p5Box">
@@ -650,12 +654,12 @@ function render(){
   $('p1Formula').textContent=fmt(I.price)+' × 5% ÷ 12';
   $('p2Box').className='peek '+V.cls;
   $('p2Verdict').textContent=V.txt;
-  $('p2Line').textContent='ค่าเช่า '+fmt(I.rent)+' ฿ เทียบจุดคุ้มทุน '+fmt(Math.round(C.rule5))+' ฿ · ค่าเช่าคิดเป็น '+pct(C.yieldR)+' ของราคาห้องต่อปี';
+  $('p2Line').textContent='ค่าเช่า '+fmt(I.rent)+' vs จุดคุ้มทุน '+fmt(Math.round(C.rule5))+' ฿';
   $('p3Loan').textContent=baht(C.loan);
   $('p3Pay').textContent=baht(C.pay);
   $('p3AfterK').textContent=C.payAfter?'หลังรีไฟแนนซ์ (ปีที่ '+(I.promoY+1)+')':'ดอกเบี้ยคงที่ทั้งสัญญา';
   $('p3After').textContent=C.payAfter?baht(C.payAfter):'–';
-  $('p3Int').textContent='ดอกเบี้ยจ่ายทิ้งเฉลี่ยราว '+fmt(Math.round(C.parts[0].v))+' บาท/เดือน (ยอดกู้ × '+pct(I.avgRate,1)+' ÷ 12)';
+  $('p3Int').textContent='ดอกเบี้ยเสียทิ้ง ~'+fmt(Math.round(C.parts[0].v))+' ฿/เดือน';
   $('p4Buy').textContent=baht(C.exact);
   $('p4Rent').textContent=baht(I.rent);
   $('p4Box').className='peek '+(V.gap>=0?'buy':'rent');
