@@ -119,6 +119,14 @@ a{color:var(--color-buy)}
 .peek.buy{background:var(--color-buy-wash)} .peek.rent{background:var(--color-rent-wash)} .peek.mid{background:var(--color-warn-wash)}
 .peek-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-md)}
 .peek-grid .v{font-size:var(--text-xl)}
+.banks{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--color-rule);padding-top:var(--space-sm);margin-top:2px}
+.bank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.bank{aspect-ratio:1;border:2px solid transparent;border-radius:50%;padding:0;background:var(--color-surface);cursor:pointer;display:grid;place-items:center;overflow:hidden;
+  font-family:var(--font-display);font-weight:700;font-size:11px;color:var(--color-ink-2);transition:transform var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+.bank img{width:100%;height:100%;object-fit:cover;display:block}
+.bank:hover{transform:scale(1.08)}
+.bank[aria-pressed="true"]{border-color:var(--color-ink);box-shadow:0 0 0 2px var(--color-surface) inset}
+.bank.avg{font-size:10px;line-height:1.1;text-align:center}
 
 /* OCR drop */
 .drop{display:flex;gap:var(--space-md);align-items:center;padding:var(--space-md);border:1.5px dashed var(--color-rule);border-radius:var(--radius-lg);background:var(--color-paper);cursor:pointer;position:relative;min-width:0;transition:border-color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
@@ -388,6 +396,11 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
       <div><span class="k" id="p3AfterK">หลังรีไฟแนนซ์</span><div class="v" id="p3After">–</div></div>
     </div>
     <span class="k" id="p3Int"></span>
+    <div class="banks" id="bankBox" hidden>
+      <span class="k">ธนาคารที่จะกู้ · ใช้ MRR ของธนาคารนี้ตอนหมดโปร</span>
+      <div class="bank-grid" id="bankPick" role="group" aria-label="เลือกธนาคาร"></div>
+      <span class="k" id="bankLine"></span>
+    </div>
   </div>
 </section>
 
@@ -555,7 +568,7 @@ details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-in
 /* ---------- state ---------- */
 const DEF={price:1090000,size:33,feeSqm:35,rent:6000,down:0,term:30,avgRate:3.5,cash:35000,ret:10,
   r1:3,promoY:3,r2:3.5,repair:0.5,tax:0,freeY1:true,rentG:2,feeG:2,priceG:0,sell:3,
-  income:18500,debt:0,payX:6000,stepUp:0};
+  income:18500,debt:0,payX:6000,stepUp:0,bank:''};
 const PCT=new Set(['down','avgRate','ret','r1','r2','repair','rentG','feeG','priceG','sell','stepUp']);
 const MONEY=new Set(['price','rent','cash','income','debt','payX']);
 const KEY='rentOrBuy.v2';
@@ -569,6 +582,19 @@ const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString('th-TH',{minimumFractionDigits:d
 const baht=n=>fmt(Math.round(n))+' ฿';
 const pct=(n,d=2)=>fmt(n*100,d)+'%';
 let RATES=null;
+const BANK_LOGO=new Set(['BBL','SCB','KBANK','BAY','KTB','TTB','ICBC','TISCO','KKP','UOB','LHB','CIMB','TCRB']);
+const bankName=b=>b.th.replace(/^ธนาคาร/,'').replace(/\s*จำกัด.*$/,'').trim();
+const pickedBank=()=>RATES&&state.bank?RATES.banks.find(b=>(b.code||b.en)===state.bank)||null:null;
+const mrrNow=()=>{const b=pickedBank(); return b?b.mrr:RATES.mrr.avg;};
+function drawBanks(){
+  if(!RATES) return;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const btn=(code,label,inner,cls)=>'<button type="button" class="bank'+(cls?' '+cls:'')+'" data-bank="'+code+'" aria-pressed="'+(state.bank===code)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+inner+'</button>';
+  $('bankPick').innerHTML=btn('','เฉลี่ยทุกธนาคาร · MRR '+fmt(RATES.mrr.avg,2)+'%','เฉลี่ย','avg')+
+    RATES.banks.map(b=>btn(b.code||b.en,bankName(b)+' · MRR '+fmt(b.mrr,2)+'%',
+      b.code&&BANK_LOGO.has(b.code)?'<img src="assets/banks/'+b.code+'.png" alt="" loading="lazy" width="38" height="38">':esc(b.code||bankName(b).slice(0,3)))).join('');
+  $('bankBox').hidden=false;
+}
 const thDate=iso=>new Date(iso+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
 const money=n=>{const a=Math.abs(n); if(a>=1e6) return (n/1e6).toLocaleString('th-TH',{maximumFractionDigits:2})+' ล้าน'; return fmt(Math.round(n));};
 function pmt(r,n,pv){ if(n<=0) return 0; return r===0?pv/n:pv*r/(1-Math.pow(1+r,-n)); }
@@ -675,9 +701,11 @@ function render(){
   $('p5Box').className='peek '+(A.cls==='ok'?'buy':A.cls==='mid'?'mid':'rent');
   $('p5Verdict').textContent=A.cls==='bad'?'อาจกู้ไม่ผ่าน':A.cls==='mid'?'กู้ไหว แต่ตึง':'กู้ไหว';
   if(RATES){
-    const sp=stressPay(I,RATES.mrr.avg/100), ok=sp<=A.maxPay, el=$('p5Stress');
+    const bk=pickedBank(), mrr=mrrNow(), sp=stressPay(I,mrr/100), ok=sp<=A.maxPay, el=$('p5Stress');
     el.hidden=false;
-    el.textContent='หมดโปรแล้วลอยตัวที่ MRR เฉลี่ย '+fmt(RATES.mrr.avg,2)+'% → ค่างวด '+fmt(Math.round(sp))+' ฿ · '+(ok?'ยังผ่อนไหว':'เกินที่ผ่อนได้ '+fmt(Math.round(sp-Math.max(A.maxPay,0)))+' ฿')+' (ธปท. '+thDate(RATES.period)+')';
+    $('bankLine').textContent=(bk?bankName(bk):'เฉลี่ย '+RATES.banks.length+' ธนาคาร')+' · MRR '+fmt(mrr,2)+'% → ไม่รีไฟแนนซ์ ค่างวดราว '+fmt(Math.round(sp))+' ฿';
+    $('bankPick').querySelectorAll('.bank').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bank===(bk?bk.code||bk.en:''))));
+    el.textContent='หมดโปรแล้วลอยตัวที่ MRR '+(bk?bankName(bk)+' ':'เฉลี่ย ')+fmt(mrr,2)+'% → ค่างวด '+fmt(Math.round(sp))+' ฿ · '+(ok?'ยังผ่อนไหว':'เกินที่ผ่อนได้ '+fmt(Math.round(sp-Math.max(A.maxPay,0)))+' ฿')+' (ธปท. '+thDate(RATES.period)+')';
   }
   $('p5Line').textContent='ผ่อนได้สูงสุด '+fmt(Math.round(Math.max(A.maxPay,0)))+' ฿/เดือน · วงเงินราว '+money(A.limit)+' บาท · ต้องกู้ '+money(C.loan)+' บาท';
   // dock chip
@@ -967,6 +995,9 @@ fill(); render(); go(fromHash(),false);
 fetch('rates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
   if(!d||!d.mrr||!isFinite(d.mrr.avg)) return;
   RATES=d;
+  if(state.bank&&!d.banks.some(b=>(b.code||b.en)===state.bank)) state.bank='';
+  drawBanks();
+  $('bankPick').addEventListener('click',e=>{const b=e.target.closest('.bank'); if(!b) return; state.bank=b.dataset.bank; touched=true; save(); render();});
   $('r2Hint').textContent='รีไฟแนนซ์ทุก 3 ปี · ไม่รีไฟแนนซ์ = MRR '+fmt(d.mrr.min,2)+'–'+fmt(d.mrr.max,2)+'%';
   render();
 }).catch(()=>{});

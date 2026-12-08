@@ -16,9 +16,14 @@ if (!rows.length) { console.error('BOT API returned no rows'); process.exit(1); 
 
 const latest = rows.reduce((p, r) => (r.period > p ? r.period : p), '');
 const num = s => (s === '' || s == null ? null : Number(s));
+// Short codes used for logos in assets/banks/ (match on the English name BOT returns).
+const CODES = [[/bangkok bank/i,'BBL'],[/siam commercial/i,'SCB'],[/kasikorn/i,'KBANK'],[/ayudhya|krungsri/i,'BAY'],[/krung thai/i,'KTB'],
+  [/tmb|thanachart/i,'TTB'],[/industrial and commercial/i,'ICBC'],[/tisco/i,'TISCO'],[/kiatnakin/i,'KKP'],[/united overseas/i,'UOB'],
+  [/land and houses/i,'LHB'],[/cimb/i,'CIMB'],[/thai credit/i,'TCRB'],[/mega international/i,'MEGA'],[/bank of china/i,'BOC']];
+const codeOf = en => (CODES.find(([re]) => re.test(en)) || [, null])[1];
 const banks = rows
   .filter(r => r.period === latest && r.bank_type_name_eng === 'Commercial Banks registered in Thailand')
-  .map(r => ({ th: r.bank_name_th, en: r.bank_name_eng, mrr: num(r.mrr), mlr: num(r.mlr), mor: num(r.mor) }))
+  .map(r => ({ code: codeOf(r.bank_name_eng), th: r.bank_name_th, en: r.bank_name_eng, mrr: num(r.mrr), mlr: num(r.mlr), mor: num(r.mor) }))
   .filter(b => b.mrr != null)
   .sort((a, b) => a.mrr - b.mrr);
 if (!banks.length) { console.error(`no domestic bank MRR on ${latest}`); process.exit(1); }

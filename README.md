@@ -17,3 +17,8 @@ node --test 'tests/*.test.mjs'
 ```
 
 test ดึงฟังก์ชันคำนวณออกจาก `index.html` มารันตรงๆ (ไม่ต้องติดตั้งอะไรเพิ่ม) แล้วเทียบกับไฟล์ Excel ต้นฉบับ (THE MONEY GAME V7) ทุกช่องสำคัญ เก็บไว้ใน `tests/excel-golden.json` ถ้าแก้ Excel ให้รัน `python3 tests/extract_golden.py ไฟล์.xlsx` ใหม่ GitHub Actions รัน test ให้ทุกครั้งที่ push
+
+## ข้อมูลและรูป
+
+- ดอกเบี้ย MRR ของธนาคารพาณิชย์ไทย จาก [BOT API](https://portal.api.bot.or.th) อัปเดตทุกวันจันทร์ด้วย GitHub Actions (`scripts/fetch-rates.mjs` → `rates.json`)
+- โลโก้ธนาคารใน `assets/banks/` จาก [casperstack/thai-banks-logo](https://github.com/casperstack/thai-banks-logo) (ISC) โลโก้เป็นเครื่องหมายการค้าของแต่ละธนาคาร ใช้เพื่อบอกว่าเป็นธนาคารไหนเท่านั้น

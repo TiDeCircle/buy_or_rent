@@ -9,6 +9,7 @@
  },
  "banks": [
   {
+   "code": "BBL",
    "th": "กรุงเทพ",
    "en": "Bangkok Bank",
    "mrr": 6.5,
@@ -16,6 +17,7 @@
    "mor": 6.5
   },
   {
+   "code": "SCB",
    "th": "ไทยพาณิชย์",
    "en": "The Siam Commercial Bank",
    "mrr": 6.575,
@@ -23,6 +25,7 @@
    "mor": 6.275
   },
   {
+   "code": "KBANK",
    "th": "กสิกรไทย",
    "en": "Kasikornbank",
    "mrr": 6.58,
@@ -30,6 +33,7 @@
    "mor": 6.34
   },
   {
+   "code": "BAY",
    "th": "กรุงศรีอยุธยา",
    "en": "Bank of Ayudhya",
    "mrr": 6.67,
@@ -37,6 +41,7 @@
    "mor": 6.375
   },
   {
+   "code": "MEGA",
    "th": "เมกะ สากลพาณิชย์",
    "en": "Mega International Commercial Bank",
    "mrr": 6.75,
@@ -44,6 +49,7 @@
    "mor": 7
   },
   {
+   "code": "KTB",
    "th": "กรุงไทย",
    "en": "Krung Thai Bank",
    "mrr": 6.845,
@@ -51,6 +57,7 @@
    "mor": 6.27
   },
   {
+   "code": "TTB",
    "th": "ทหารไทยธนชาต",
    "en": "TMBThanachart Bank Public Company Limited",
    "mrr": 7.105,
@@ -58,6 +65,7 @@
    "mor": 6.6
   },
   {
+   "code": "ICBC",
    "th": "ไอซีบีซี (ไทย)",
    "en": "Industrial and Commercial Bank of China (Thai)",
    "mrr": 7.15,
@@ -65,6 +73,7 @@
    "mor": 7.075
   },
   {
+   "code": "TISCO",
    "th": "ทิสโก้",
    "en": "TISCO Bank",
    "mrr": 7.4,
@@ -72,6 +81,7 @@
    "mor": 7.1
   },
   {
+   "code": "KKP",
    "th": "เกียรตินาคินภัทร",
    "en": "Kiatnakin Phatra Bank",
    "mrr": 7.4,
@@ -79,6 +89,7 @@
    "mor": 7.25
   },
   {
+   "code": "BOC",
    "th": "แห่งประเทศจีน(ไทย)",
    "en": "Bank of China (Thai)",
    "mrr": 7.4,
@@ -86,6 +97,7 @@
    "mor": 7.5
   },
   {
+   "code": "UOB",
    "th": "ยูโอบี",
    "en": "United Overseas Bank (Thai) Company Ltd.",
    "mrr": 8.075,
@@ -93,6 +105,7 @@
    "mor": 7.2
   },
   {
+   "code": "LHB",
    "th": "แลนด์ แอนด์ เฮ้าส์ ",
    "en": "Land and Houses  Bank",
    "mrr": 8.18,
@@ -100,6 +113,7 @@
    "mor": 7.3
   },
   {
+   "code": "CIMB",
    "th": "ซีไอเอ็มบี ไทย",
    "en": "CIMB  THAI  Bank",
    "mrr": 8.525,
@@ -107,6 +121,7 @@
    "mor": 7.5
   },
   {
+   "code": "TCRB",
    "th": "ธนาคารไทยเครดิต จำกัด (มหาชน)",
    "en": "The Thai Credit Bank Public Company Limited",
    "mrr": 9.6,
