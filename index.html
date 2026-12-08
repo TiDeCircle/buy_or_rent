@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เช่าหรือซื้อ กฎ 5%</title>
+<meta name="description" content="เครื่องคิดเลขเช่าหรือซื้อคอนโดด้วยกฎ 5% ใส่ข้อมูลทีละขั้น 5 ขั้น แล้วดูสรุปผลทั้งหมด พร้อมอ่านราคาจากรูปประกาศ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Hallmark · macrostructure: Guided Wizard (5 steps + overview) · tone: soft utilitarian · anchor hue: teal (buy) vs orange (rent)
+ * theme: custom (vibe: "ledger calm, two-sided money decision") · display: Bai Jamjuree · body: IBM Plex Sans Thai · data: IBM Plex Mono
+ * axes: light / geometric-sans / chromatic-other · enrichment: none (typography + data marks)
+ */
+:root{
+  --color-paper:#F2F5F4; --color-surface:#FFFFFF; --color-ink:#14201C; --color-ink-2:#56665F; --color-rule:#D9E2DE; --color-wash:#E7EEEB;
+  --color-buy:#00876F; --color-buy-wash:#D6EEE8; --color-rent:#D0621B; --color-rent-wash:#F7E3D4;
+  --color-warn:#9A6700; --color-warn-wash:#F5EACB; --color-focus:#00876F; --color-shadow:rgba(20,32,28,.10);
+  --font-display:"Bai Jamjuree","IBM Plex Sans Thai",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --text-xs:12px; --text-sm:13.5px; --text-md:15px; --text-lg:18px; --text-xl:22px; --text-2xl:clamp(24px,4.6vw,34px); --text-big:clamp(30px,6vw,46px);
+  --space-2xs:4px; --space-xs:8px; --space-sm:12px; --space-md:16px; --space-lg:24px; --space-xl:32px; --space-2xl:48px;
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px;
+  --ease-out:cubic-bezier(.2,.7,.2,1); --dur-fast:140ms; --dur-med:240ms;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --color-paper:#0E1311; --color-surface:#161D1A; --color-ink:#E5EEEA; --color-ink-2:#93A39D; --color-rule:#2A3531; --color-wash:#1D2622;
+  --color-buy:#1FAF8E; --color-buy-wash:#123A31; --color-rent:#E37A34; --color-rent-wash:#3D2615;
+  --color-warn:#E0A83A; --color-warn-wash:#3A2E12; --color-focus:#1FAF8E; --color-shadow:rgba(0,0,0,.4); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --color-paper:#0E1311; --color-surface:#161D1A; --color-ink:#E5EEEA; --color-ink-2:#93A39D; --color-rule:#2A3531; --color-wash:#1D2622;
+  --color-buy:#1FAF8E; --color-buy-wash:#123A31; --color-rent:#E37A34; --color-rent-wash:#3D2615;
+  --color-warn:#E0A83A; --color-warn-wash:#3A2E12; --color-focus:#1FAF8E; --color-shadow:rgba(0,0,0,.4); color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+:root{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-md);line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:var(--space-md) calc(104px + env(safe-area-inset-bottom,0px))}
+[hidden]{display:none!important}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-style:normal;margin:0;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere;min-width:0}
+p{margin:0}
+.num{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.muted{color:var(--color-ink-2)}
+.small{font-size:var(--text-sm)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+a{color:var(--color-buy)}
+
+/* ---------- top: brand + progress ---------- */
+.top{max-width:1040px;margin:0 auto var(--space-lg);display:flex;flex-direction:column;gap:var(--space-md)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm)}
+.brand b{font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;white-space:nowrap}
+.brand b span{color:var(--color-buy)}
+.ghost{border:1px solid var(--color-rule);background:transparent;border-radius:var(--radius-sm);padding:6px 12px;font-size:var(--text-sm);cursor:pointer;white-space:nowrap;color:var(--color-ink-2)}
+.ghost:hover{border-color:var(--color-ink-2);color:var(--color-ink)}
+.ghost:active{transform:translateY(1px)}
+.progress{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.progress button{width:100%;border:0;background:transparent;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left}
+.progress .bar{height:4px;border-radius:2px;background:var(--color-rule);transition:background var(--dur-med) var(--ease-out)}
+.progress .lab{font-size:var(--text-xs);color:var(--color-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress .lab b{font-family:var(--font-data);font-weight:500;margin-right:4px}
+.progress li.done .bar{background:var(--color-buy)}
+.progress li.now .bar{background:var(--color-ink)}
+.progress li.now .lab{color:var(--color-ink);font-weight:600}
+@media (max-width:640px){.progress .lab .t{display:none}.progress li.now .lab .t{display:inline}}
+
+/* ---------- step shell ---------- */
+.step{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-lg)}
+.step-head{display:flex;flex-direction:column;gap:var(--space-xs)}
+.step-no{font-family:var(--font-data);font-size:var(--text-xs);color:var(--color-ink-2);letter-spacing:.04em}
+.step-head h1{font-size:var(--text-2xl);font-weight:700}
+.lead{color:var(--color-ink-2);max-width:60ch}
+.sample-note{display:flex;gap:var(--space-xs);align-items:baseline;font-size:var(--text-sm);color:var(--color-ink-2);background:var(--color-wash);border-radius:var(--radius-sm);padding:8px 12px}
+.card{background:var(--color-surface);border:1px solid var(--color-rule);border-radius:var(--radius-lg);padding:var(--space-lg);display:flex;flex-direction:column;gap:var(--space-lg);min-width:0}
+.card h2{font-size:var(--text-lg);font-weight:600}
+.group{display:flex;flex-direction:column;gap:var(--space-md)}
+.group + .group{border-top:1px solid var(--color-rule);padding-top:var(--space-lg)}
+.group-t{font-family:var(--font-display);font-weight:600;font-size:var(--text-md)}
+
+/* fields */
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:var(--space-2xs) var(--space-md);align-items:center}
+.f > label{font-weight:500;font-size:var(--text-md)}
+.f .hint{grid-column:1;font-size:var(--text-sm);color:var(--color-ink-2);line-height:1.45}
+.f .inp{grid-column:2;grid-row:1 / span 2}
+.f .chips{grid-column:1 / -1}
+.f.wide{grid-template-columns:minmax(0,1fr)}
+.f.wide .inp,.f.wide .hint{grid-column:1;grid-row:auto}
+@media (max-width:560px){.f{grid-template-columns:minmax(0,1fr)}.f .inp,.f .hint{grid-column:1;grid-row:auto}}
+.inp{display:flex;align-items:center;border:1px solid var(--color-rule);border-radius:var(--radius-md);background:var(--color-paper);transition:border-color var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out);min-width:0}
+.inp:hover{border-color:var(--color-ink-2)}
+.inp:focus-within{border-color:var(--color-focus);box-shadow:0 0 0 3px var(--color-buy-wash)}
+.inp.flash{border-color:var(--color-buy);box-shadow:0 0 0 3px var(--color-buy-wash)}
+.inp input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--color-ink);font-family:var(--font-data);font-size:var(--text-lg);padding:10px 10px;text-align:right;outline:none}
+.inp input:focus-visible{outline:none}
+.inp span{font-size:var(--text-sm);color:var(--color-ink-2);padding-right:12px;white-space:nowrap}
+.inp.big input{font-size:var(--text-xl);padding:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--color-rule);background:var(--color-surface);border-radius:999px;padding:3px 11px;font-size:var(--text-sm);cursor:pointer;white-space:nowrap}
+.chip .num{font-size:12.5px}
+.chip:hover{border-color:var(--color-ink-2)}
+.chip:active{transform:translateY(1px)}
+.chip[aria-pressed="true"]{border-color:var(--color-buy);background:var(--color-buy-wash);font-weight:600}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:var(--text-md);cursor:pointer}
+.check input{accent-color:var(--color-buy);width:18px;height:18px;margin-top:3px;flex:none}
+.check small{display:block;color:var(--color-ink-2);font-size:var(--text-sm)}
+
+/* live peek */
+.peek{border-radius:var(--radius-lg);padding:var(--space-md) var(--space-lg);display:flex;flex-direction:column;gap:6px;background:var(--color-wash)}
+.peek .k{font-size:var(--text-sm);color:var(--color-ink-2)}
+.peek .v{font-family:var(--font-data);font-size:var(--text-big);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.peek .v small{font-size:var(--text-md);color:var(--color-ink-2);font-family:var(--font-body);font-weight:400;margin-left:6px}
+.peek .f-line{font-family:var(--font-data);font-size:var(--text-sm);color:var(--color-ink-2)}
+.peek.buy{background:var(--color-buy-wash)} .peek.rent{background:var(--color-rent-wash)} .peek.mid{background:var(--color-warn-wash)}
+.peek-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-md)}
+.peek-grid .v{font-size:var(--text-xl)}
+
+/* OCR drop */
+.drop{display:flex;gap:var(--space-md);align-items:center;padding:var(--space-md);border:1.5px dashed var(--color-rule);border-radius:var(--radius-lg);background:var(--color-paper);cursor:pointer;position:relative;min-width:0;transition:border-color var(--dur-fast) var(--ease-out),background var(--dur-fast) var(--ease-out)}
+.drop:hover,.drop.over,.drop:focus-visible{border-color:var(--color-buy);background:var(--color-buy-wash)}
+.drop .ic{flex:none;width:44px;height:44px;border-radius:var(--radius-md);background:var(--color-surface);border:1px solid var(--color-rule);display:grid;place-items:center}
+.drop .ic svg{width:22px;height:22px}
+.drop .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.drop .tx b{font-weight:600}
+.drop .tx span{font-size:var(--text-sm);color:var(--color-ink-2)}
+.drop img{width:64px;height:64px;object-fit:cover;border-radius:var(--radius-sm);margin-left:auto;flex:none}
+.drop.busy{pointer-events:none;opacity:.7}
+kbd{font-family:var(--font-data);font-size:11px;border:1px solid var(--color-rule);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--color-surface);color:var(--color-ink)}
+.ocr-status{font-size:var(--text-sm);color:var(--color-ink-2);display:flex;flex-direction:column;gap:6px}
+.track{height:4px;background:var(--color-wash);border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--color-buy)}
+.found{display:flex;flex-direction:column;gap:var(--space-sm)}
+.found-row{display:flex;flex-direction:column;gap:6px}
+.found-row .lab{font-size:var(--text-xs);color:var(--color-ink-2)}
+details.raw summary{cursor:pointer;font-size:var(--text-xs);color:var(--color-ink-2)}
+details.raw pre{white-space:pre-wrap;font-size:11.5px;max-height:160px;overflow:auto;background:var(--color-surface);border:1px solid var(--color-rule);border-radius:var(--radius-sm);padding:8px;margin:6px 0 0}
+.or{display:flex;align-items:center;gap:var(--space-sm);font-size:var(--text-xs);color:var(--color-ink-2)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--color-rule)}
+
+/* ---------- bottom nav ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--color-surface);border-top:1px solid var(--color-rule);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:var(--space-sm)}
+.dock .mid{flex:1;min-width:0;display:flex;justify-content:center}
+.verdict-chip{display:inline-flex;align-items:center;gap:8px;font-size:var(--text-sm);padding:5px 12px;border-radius:999px;background:var(--color-wash);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.verdict-chip i{width:8px;height:8px;border-radius:50%;flex:none}
+.verdict-chip.buy{background:var(--color-buy-wash)} .verdict-chip.buy i{background:var(--color-buy)}
+.verdict-chip.rent{background:var(--color-rent-wash)} .verdict-chip.rent i{background:var(--color-rent)}
+.verdict-chip.mid{background:var(--color-warn-wash)} .verdict-chip.mid i{background:var(--color-warn)}
+@media (max-width:520px){.dock .mid{display:none}}
+.btn{border:1px solid var(--color-rule);background:var(--color-surface);border-radius:var(--radius-md);padding:11px 18px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out)}
+.btn:hover{background:var(--color-wash)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.primary{background:var(--color-ink);color:var(--color-paper);border-color:var(--color-ink);margin-left:auto}
+.btn.primary:hover{background:var(--color-buy);border-color:var(--color-buy)}
+.dock .btn.primary{margin-left:0}
+
+/* toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--color-ink);color:var(--color-paper);font-size:var(--text-sm);padding:10px 16px;border-radius:var(--radius-md);box-shadow:0 8px 24px var(--color-shadow);max-width:min(560px,calc(100vw - 32px))}
+
+/* ---------- overview ---------- */
+.ov{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-lg)}
+.ov-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--space-xl);align-items:start}
+@media (max-width:820px){.ov-hero{grid-template-columns:minmax(0,1fr)}}
+.verdict{display:flex;flex-direction:column;gap:var(--space-sm)}
+.verdict .big{font-family:var(--font-display);font-weight:700;font-size:var(--text-big);line-height:1.15}
+.verdict.buy .big{color:var(--color-buy)} .verdict.rent .big{color:var(--color-rent)} .verdict.mid .big{color:var(--color-warn)}
+.verdict .why{font-size:var(--text-lg);max-width:46ch}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;margin:0;font-size:var(--text-md)}
+.kv dt{color:var(--color-ink-2)} .kv dd{margin:0;text-align:right;font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.kv .tot{border-top:1px solid var(--color-rule);padding-top:8px;font-weight:600;color:var(--color-ink)}
+.ruler svg{width:100%;height:auto;display:block;overflow:visible}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-lg)}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.sec-head{display:flex;flex-direction:column;gap:4px}
+.sec-head .sub{font-size:var(--text-sm);color:var(--color-ink-2)}
+
+.ledger{display:flex;flex-direction:column}
+.lrow{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 84px;gap:var(--space-sm);align-items:center;padding:8px 0;border-bottom:1px dashed var(--color-rule);font-size:var(--text-sm)}
+.lrow:last-child{border-bottom:0}
+.lrow .lbl small{display:block;color:var(--color-ink-2);font-size:11.5px;line-height:1.3}
+.lrow .bar{height:12px;background:var(--color-wash);border-radius:0 4px 4px 0;position:relative}
+.lrow .bar i{position:absolute;inset:0 auto 0 0;background:var(--color-buy);border-radius:0 4px 4px 0;transition:width var(--dur-med) var(--ease-out)}
+.lrow.rent .bar i{background:var(--color-rent)}
+.lrow.sum{font-weight:600;border-bottom:1px solid var(--color-rule)}
+.lrow .v{text-align:right}
+@media (max-width:560px){.lrow{grid-template-columns:minmax(0,1fr) 80px}.lrow .bar{grid-column:1 / -1;grid-row:2}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm)}
+@media (max-width:640px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{background:var(--color-wash);border-radius:var(--radius-md);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile .lab{font-size:var(--text-xs);color:var(--color-ink-2)}
+.tile .big{font-family:var(--font-data);font-size:var(--text-xl);font-weight:500}
+
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--color-wash);padding:4px;border-radius:var(--radius-md);align-self:flex-start;max-width:100%}
+.seg button{border:0;background:transparent;color:var(--color-ink-2);padding:6px 12px;border-radius:var(--radius-sm);cursor:pointer;font-size:var(--text-sm)}
+.seg button:hover{color:var(--color-ink)}
+.seg button[aria-pressed="true"]{background:var(--color-surface);color:var(--color-ink);font-weight:600;box-shadow:0 1px 2px var(--color-shadow)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--space-md);font-size:var(--text-sm)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px}
+.chart-box{position:relative}
+.chart-box svg{width:100%;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--color-surface);border:1px solid var(--color-rule);border-radius:var(--radius-md);padding:8px 10px;font-size:12.5px;box-shadow:0 6px 18px var(--color-shadow);min-width:170px;line-height:1.5}
+.tip b{font-family:var(--font-display)}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.tip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--text-sm)}
+th,td{padding:7px 10px;border-bottom:1px solid var(--color-rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--color-ink-2);font-size:var(--text-xs)}
+details.tbl summary{cursor:pointer;font-size:var(--text-sm);color:var(--color-ink-2)}
+.status{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--radius-md);font-size:var(--text-sm)}
+.status .ic{font-family:var(--font-data);font-weight:600;flex:none;width:16px;text-align:center}
+.status.ok{background:var(--color-buy-wash)} .status.ok .ic{color:var(--color-buy)}
+.status.mid{background:var(--color-warn-wash)} .status.mid .ic{color:var(--color-warn)}
+.status.bad{background:var(--color-rent-wash)} .status.bad .ic{color:var(--color-rent)}
+.mini{display:flex;flex-direction:column;gap:var(--space-sm)}
+.mini .f{grid-template-columns:minmax(0,1fr) minmax(0,150px)}
+.mini .f .inp{grid-row:auto}
+.mini .inp input{font-size:var(--text-md);padding:8px 10px}
+
+.inputs-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-md)}
+.isum{display:flex;flex-direction:column;gap:6px;min-width:0}
+.isum-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.isum-h b{font-family:var(--font-display);font-weight:600;font-size:var(--text-sm)}
+.linkbtn{border:0;background:transparent;color:var(--color-buy);cursor:pointer;font-size:var(--text-sm);padding:2px 4px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.isum dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:0;font-size:var(--text-sm)}
+.isum dt{color:var(--color-ink-2)} .isum dd{margin:0;text-align:right;font-family:var(--font-data)}
+.notes{font-size:var(--text-sm);color:var(--color-ink-2);display:flex;flex-direction:column;gap:6px;max-width:820px}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <b>เช่าหรือซื้อ <span>กฎ 5%</span></b>
+    <button class="ghost" id="reset" type="button">ใช้ค่าตัวอย่าง</button>
+  </div>
+  <ol class="progress" id="progress" aria-label="ขั้นตอน">
+    <li><button type="button" data-go="1"><span class="bar"></span><span class="lab"><b>1</b><span class="t">ห้อง</span></span></button></li>
+    <li><button type="button" data-go="2"><span class="bar"></span><span class="lab"><b>2</b><span class="t">ค่าเช่า</span></span></button></li>
+    <li><button type="button" data-go="3"><span class="bar"></span><span class="lab"><b>3</b><span class="t">เงินกู้</span></span></button></li>
+    <li><button type="button" data-go="4"><span class="bar"></span><span class="lab"><b>4</b><span class="t">ค่าใช้จ่ายเจ้าของ</span></span></button></li>
+    <li><button type="button" data-go="5"><span class="bar"></span><span class="lab"><b>5</b><span class="t">รายได้</span></span></button></li>
+    <li><button type="button" data-go="overview"><span class="bar"></span><span class="lab"><b>✓</b><span class="t">สรุป</span></span></button></li>
+  </ol>
+</header>
+
+<main>
+<!-- ================= STEP 1 ================= -->
+<section class="step" data-step="1" aria-labelledby="h1">
+  <div class="step-head">
+    <span class="step-no">ขั้นที่ 1 จาก 5</span>
+    <h1 id="h1" tabindex="-1">ห้องที่คุณสนใจซื้อ ราคาเท่าไหร่</h1>
+    <p class="lead">ใส่ราคาขาย ขนาด และค่าส่วนกลาง หรือวางรูปประกาศขายให้ระบบอ่านตัวเลขให้</p>
+  </div>
+  <p class="sample-note" id="sampleNote"><span>ⓘ</span><span>ตัวเลขในช่องตอนนี้เป็นตัวอย่างจากคลิป (เพลิน เพลิน คอนโด 33 ตร.ม.) แก้เป็นของคุณได้เลย</span></p>
+  <div class="card">
+    <label class="drop" id="dropSale" for="fileSale" tabindex="0">
+      <input id="fileSale" type="file" accept="image/*" hidden>
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
+      <span class="tx"><b>วางรูปประกาศขาย</b><span>กด <kbd>Ctrl</kbd>+<kbd>V</kbd> หลังคัดลอกรูป · ลากรูปมาวาง · หรือแตะเพื่อเลือกไฟล์</span></span>
+      <img alt="" hidden>
+    </label>
+    <div class="ocr-status" id="statusSale" hidden></div>
+    <div class="found" id="foundSale" hidden></div>
+    <div class="or">หรือพิมพ์เอง</div>
+    <div class="group">
+      <div class="f"><label for="price">ราคาห้อง</label><p class="hint">ราคาขายจริงหลังหักส่วนลด</p><div class="inp big"><input id="price" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
+      <div class="f"><label for="size">ขนาดห้อง</label><p class="hint">พื้นที่ใช้สอยตามสัญญา</p><div class="inp"><input id="size" inputmode="decimal" autocomplete="off"><span>ตร.ม.</span></div></div>
+      <div class="f"><label for="feeSqm">ค่าส่วนกลาง</label><p class="hint">ต่อ ตร.ม. ต่อเดือน · กรุงเทพฯ เฉลี่ยราว 50 บาท</p><div class="inp"><input id="feeSqm" inputmode="decimal" autocomplete="off"><span>฿/ตร.ม.</span></div></div>
+    </div>
+  </div>
+  <div class="peek">
+    <span class="k">ค่าเช่าจุดคุ้มทุนตามกฎ 5%</span>
+    <span class="v" id="p1Rule">–</span>
+    <span class="f-line" id="p1Formula"></span>
+    <span class="k">ถ้าค่าเช่าห้องแบบนี้แพงกว่าตัวเลขนี้ การซื้อมักคุ้มกว่า · ขั้นต่อไปจะถามค่าเช่า</span>
+  </div>
+</section>
+
+<!-- ================= STEP 2 ================= -->
+<section class="step" data-step="2" aria-labelledby="h2" hidden>
+  <div class="step-head">
+    <span class="step-no">ขั้นที่ 2 จาก 5</span>
+    <h1 id="h2" tabindex="-1">ถ้าเช่าห้องแบบเดียวกันในย่านนั้น ค่าเช่าเท่าไหร่</h1>
+    <p class="lead">ดูจากประกาศเช่าห้องขนาดใกล้กันในโครงการเดียวกันหรือละแวกนั้น ใช้ตัวเลขต่ำๆ ไว้ก่อนจะปลอดภัยกว่า</p>
+  </div>
+  <div class="card">
+    <label class="drop" id="dropRent" for="fileRent" tabindex="0">
+      <input id="fileRent" type="file" accept="image/*" hidden>
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span>
+      <span class="tx"><b>วางรูปประกาศเช่า</b><span>กด <kbd>Ctrl</kbd>+<kbd>V</kbd> หลังคัดลอกรูป · ลากรูปมาวาง · หรือแตะเพื่อเลือกไฟล์</span></span>
+      <img alt="" hidden>
+    </label>
+    <div class="ocr-status" id="statusRent" hidden></div>
+    <div class="found" id="foundRent" hidden></div>
+    <div class="or">หรือพิมพ์เอง</div>
+    <div class="f"><label for="rent">ค่าเช่า</label><p class="hint">ไม่รวมค่าน้ำค่าไฟ</p><div class="inp big"><input id="rent" inputmode="numeric" autocomplete="off"><span>฿/เดือน</span></div></div>
+  </div>
+  <div class="peek" id="p2Box">
+    <span class="k">ผลเบื้องต้นตามกฎ 5%</span>
+    <span class="v" id="p2Verdict" style="font-family:var(--font-display);font-weight:700">–</span>
+    <span class="f-line" id="p2Line"></span>
+    <span class="k">ขั้นที่ 3–5 จะคิดละเอียดขึ้นจากเงินกู้และค่าใช้จ่ายจริงของคุณ</span>
+  </div>
+</section>
+
+<!-- ================= STEP 3 ================= -->
+<section class="step" data-step="3" aria-labelledby="h3" hidden>
+  <div class="step-head">
+    <span class="step-no">ขั้นที่ 3 จาก 5</span>
+    <h1 id="h3" tabindex="-1">จะกู้ซื้อแบบไหน</h1>
+    <p class="lead">ดอกเบี้ยคือเงินที่จ่ายแล้วไม่ได้คืน ส่วนเงินต้นในค่างวดกลายเป็นส่วนของห้อง</p>
+  </div>
+  <div class="card">
+    <div class="group">
+      <div class="f"><label for="down">เงินดาวน์</label><p class="hint">บ้านหลังแรกกู้ได้เต็ม 100% (ดาวน์ 0%)</p><div class="inp"><input id="down" inputmode="decimal" autocomplete="off"><span>%</span></div>
+        <div class="chips" data-for="down"><button type="button" class="chip" data-v="0">0%</button><button type="button" class="chip" data-v="10">10%</button><button type="button" class="chip" data-v="20">20%</button></div></div>
+      <div class="f"><label for="term">ระยะเวลากู้</label><p class="hint">อายุ 25–30 ปีกู้ได้ราว 30 ปี</p><div class="inp"><input id="term" inputmode="numeric" autocomplete="off"><span>ปี</span></div>
+        <div class="chips" data-for="term"><button type="button" class="chip" data-v="20">20 ปี</button><button type="button" class="chip" data-v="30">30 ปี</button><button type="button" class="chip" data-v="35">35 ปี</button><button type="button" class="chip" data-v="40">40 ปี</button></div></div>
+    </div>
+    <div class="group">
+      <span class="group-t">ดอกเบี้ย</span>
+      <div class="f"><label for="r1">ดอกเบี้ยช่วงโปรโมชัน</label><p class="hint">คอนโดใหม่มักได้ 2.5–3.5%</p><div class="inp"><input id="r1" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+      <div class="f"><label for="promoY">โปรโมชันกี่ปี</label><p class="hint">ส่วนใหญ่คงที่ 3 ปีแรก แล้วลอยตัว</p><div class="inp"><input id="promoY" inputmode="numeric" autocomplete="off"><span>ปี</span></div></div>
+      <div class="f"><label for="r2">ดอกเบี้ยหลังรีไฟแนนซ์</label><p class="hint">ย้ายธนาคารหรือขอลดดอกเบี้ยกับธนาคารเดิมทุก 3 ปี</p><div class="inp"><input id="r2" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+      <div class="f"><label for="avgRate">ดอกเบี้ยเฉลี่ยทั้งสัญญา</label><p class="hint">ใช้คิดต้นทุนจ่ายทิ้งต่อเดือน · รีไฟแนนซ์ตลอดราว 3.5% · ไม่รีไฟแนนซ์เลยราว 5%</p><div class="inp"><input id="avgRate" inputmode="decimal" autocomplete="off"><span>%</span></div>
+        <div class="chips" data-for="avgRate"><button type="button" class="chip" data-v="3.5">รีไฟแนนซ์ 3.5%</button><button type="button" class="chip" data-v="5">ไม่รีไฟแนนซ์ 5%</button></div></div>
+    </div>
+  </div>
+  <div class="peek">
+    <div class="peek-grid">
+      <div><span class="k">ยอดกู้</span><div class="v" id="p3Loan">–</div></div>
+      <div><span class="k">ค่างวดช่วงโปร</span><div class="v" id="p3Pay">–</div></div>
+      <div><span class="k" id="p3AfterK">หลังรีไฟแนนซ์</span><div class="v" id="p3After">–</div></div>
+    </div>
+    <span class="k" id="p3Int"></span>
+  </div>
+</section>
+
+<!-- ================= STEP 4 ================= -->
+<section class="step" data-step="4" aria-labelledby="h4" hidden>
+  <div class="step-head">
+    <span class="step-no">ขั้นที่ 4 จาก 5</span>
+    <h1 id="h4" tabindex="-1">ค่าใช้จ่ายที่เจ้าของห้องต้องจ่ายเอง</h1>
+    <p class="lead">ถ้าเช่า เจ้าของห้องจ่ายเรื่องพวกนี้แทนคุณ ถ้าซื้อ คุณต้องจ่ายเอง</p>
+  </div>
+  <div class="card">
+    <div class="group">
+      <div class="f"><label for="cash">เงินสดวันแรก</label><p class="hint">เครื่องใช้ไฟฟ้า ค่าติดแอร์ ผ้าปู ค่าขนของ · คิดเป็นค่าเสียโอกาสที่เอาเงินไปลงทุนไม่ได้</p><div class="inp"><input id="cash" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
+      <div class="f"><label for="repair">ค่าซ่อมและประกันอัคคีภัย</label><p class="hint">ล้างแอร์ เก็บเงินเปลี่ยนแอร์ น้ำอุ่น ก๊อก ทาสี · ราว 0.5% ของราคาห้องต่อปี</p><div class="inp"><input id="repair" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+      <div class="f"><label for="tax">ภาษีที่ดินและสิ่งปลูกสร้าง</label><p class="hint">บ้านหลังหลักที่มีชื่อในทะเบียนบ้าน = 0 · ห้องที่ 2 ราว 0.02% ต่อปี</p><div class="inp"><input id="tax" inputmode="decimal" autocomplete="off"><span>฿/เดือน</span></div></div>
+      <div class="f"><label for="sell">ค่าใช้จ่ายตอนขาย</label><p class="hint">ค่าโอน ค่านายหน้า ถ้าวันหนึ่งขายห้อง</p><div class="inp"><input id="sell" inputmode="decimal" autocomplete="off"><span>%</span></div></div>
+      <label class="check" for="freeY1"><input id="freeY1" type="checkbox"><span>โครงการฟรีค่าส่วนกลางปีแรก<small>ใช้ในตารางแข่ง 30 ปี ส่วนต้นทุนต่อเดือนยังคิดเต็มเพื่อให้เห็นต้นทุนปกติ</small></span></label>
+    </div>
+  </div>
+  <div class="peek" id="p4Box">
+    <div class="peek-grid">
+      <div><span class="k">ซื้อ: เสียทิ้งจริงต่อเดือน</span><div class="v" id="p4Buy">–</div></div>
+      <div><span class="k">เช่า: เสียทิ้งต่อเดือน</span><div class="v" id="p4Rent">–</div></div>
+    </div>
+    <span class="k" id="p4Line"></span>
+  </div>
+</section>
+
+<!-- ================= STEP 5 ================= -->
+<section class="step" data-step="5" aria-labelledby="h5" hidden>
+  <div class="step-head">
+    <span class="step-no">ขั้นที่ 5 จาก 5</span>
+    <h1 id="h5" tabindex="-1">รายได้ของคุณ และสมมติฐานอนาคต</h1>
+    <p class="lead">ใช้เช็กว่ากู้ไหวไหม และใช้จำลองว่าใน 30 ปีใครมีเงินมากกว่า</p>
+  </div>
+  <div class="card">
+    <div class="group">
+      <span class="group-t">รายได้และหนี้</span>
+      <div class="f"><label for="income">รายได้ต่อเดือน</label><p class="hint">เงินเดือนรวมรายได้ประจำ</p><div class="inp"><input id="income" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
+      <div class="f"><label for="debt">หนี้ที่ผ่อนอยู่</label><p class="hint">ผ่อนมือถือ รถ บัตรเครดิต</p><div class="inp"><input id="debt" inputmode="numeric" autocomplete="off"><span>฿/เดือน</span></div></div>
+    </div>
+    <div class="group">
+      <span class="group-t">สมมติฐานระยะยาว</span>
+      <div class="f"><label for="ret">ผลตอบแทนการลงทุน</label><p class="hint">ถ้าเอาเงินส่วนต่างไปลงทุน เช่น S&amp;P 500 เฉลี่ยในอดีต 8–10% (ไม่รับประกัน)</p><div class="inp"><input id="ret" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div>
+        <div class="chips" data-for="ret"><button type="button" class="chip" data-v="7">ระวัง 7%</button><button type="button" class="chip" data-v="10">10%</button></div></div>
+      <div class="f"><label for="rentG">ค่าเช่าขึ้น</label><p class="hint">ต่อปี</p><div class="inp"><input id="rentG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+      <div class="f"><label for="feeG">ค่าส่วนกลางขึ้น</label><p class="hint">ต่อปี</p><div class="inp"><input id="feeG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+      <div class="f"><label for="priceG">ราคาห้องเปลี่ยน</label><p class="hint">ใส่ติดลบได้ ถ้าคิดว่าราคามือสองจะลด</p><div class="inp"><input id="priceG" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+    </div>
+  </div>
+  <div class="peek" id="p5Box">
+    <span class="k">กู้ไหวไหม</span>
+    <span class="v" id="p5Verdict" style="font-family:var(--font-display);font-weight:700;font-size:var(--text-2xl)">–</span>
+    <span class="k" id="p5Line"></span>
+  </div>
+</section>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="ov" data-step="overview" aria-labelledby="hov" hidden>
+  <div class="step-head">
+    <span class="step-no">สรุปผล</span>
+    <h1 id="hov" tabindex="-1" style="font-size:var(--text-2xl)">ห้องนี้ ซื้อหรือเช่าคุ้มกว่า</h1>
+  </div>
+
+  <div class="card">
+    <div class="ov-hero">
+      <div class="verdict" id="ovVerdict">
+        <span class="big" id="ovBig">–</span>
+        <p class="why" id="ovWhy"></p>
+        <p class="small muted" id="ovYield"></p>
+      </div>
+      <dl class="kv">
+        <dt>ค่าเช่าที่หาได้</dt><dd id="kRent"></dd>
+        <dt>จุดคุ้มทุนตามกฎ 5%</dt><dd id="kRule"></dd>
+        <dt>ต้นทุนจ่ายทิ้งจริง (คิดละเอียด)</dt><dd id="kExact"></dd>
+        <dt>กฎละเอียดของห้องนี้</dt><dd id="kPct"></dd>
+        <dt class="tot" id="kDiffK">ซื้อประหยัดกว่าเช่า</dt><dd class="tot" id="kDiff"></dd>
+      </dl>
+    </div>
+    <div class="ruler">
+      <svg id="ruler" viewBox="0 0 800 96" role="img" aria-label="ตำแหน่งค่าเช่าเทียบกับจุดคุ้มทุน"></svg>
+      <p class="small muted">แถบสีเหลืองคือช่วงก้ำกึ่ง 4.5–5.5% ของราคาห้องต่อปี ถ้าค่าเช่าตกในช่วงนี้ ให้ดูตัวเลขละเอียดประกอบ</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><h2>เงินที่จ่ายแล้วไม่ได้คืน ต่อเดือน</h2><span class="sub">เงินต้นในค่างวดไม่นับ เพราะกลายเป็นส่วนของห้องและได้คืนตอนขาย</span></div>
+    <div class="ledger" id="ledger"></div>
+    <div class="tiles">
+      <div class="tile"><span class="lab">ค่างวดเดือนแรก</span><span class="big" id="tPay"></span><span class="lab" id="tPaySub"></span></div>
+      <div class="tile"><span class="lab">ในค่างวดเป็นเงินต้น (ได้คืน)</span><span class="big" id="tPrin"></span><span class="lab">เดือนแรก</span></div>
+      <div class="tile"><span class="lab">ถ้าไม่รีไฟแนนซ์เลย</span><span class="big" id="tNoRefi"></span><span class="lab" id="tNoRefiSub"></span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><h2>แข่งกันครบสัญญา ใครมีเงินมากกว่า</h2><span class="sub">ทุกเดือน ฝั่งที่จ่ายน้อยกว่าเอาส่วนต่างไปลงทุน · ความมั่งคั่งคนซื้อ = เงินลงทุน + มูลค่าห้องหักค่าขาย − หนี้ที่เหลือ</span></div>
+    <div class="seg" role="group" aria-label="เลือกกรณี">
+      <button type="button" data-sc="0" aria-pressed="true">กรณีของคุณ</button>
+      <button type="button" data-sc="1" aria-pressed="false">ค่าเช่าถูกกว่ามาก (4,500)</button>
+      <button type="button" data-sc="2" aria-pressed="false">ดอกเบี้ยขึ้น 5.5% + ห้องลด 1%/ปี</button>
+    </div>
+    <div class="tiles" id="raceTiles"></div>
+    <div class="legend"><span><i style="background:var(--color-buy)"></i>คนซื้อ</span><span><i style="background:var(--color-rent)"></i>คนเช่า</span></div>
+    <div class="chart-box" id="chartBox"><svg id="chart" role="img" aria-label="กราฟความมั่งคั่งคนซื้อและคนเช่ารายปี"></svg><div class="tip" id="tip" hidden></div></div>
+    <details class="tbl"><summary>ดูเป็นตาราง</summary><div class="table-scroll"><table id="raceTable"></table></div></details>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <div class="sec-head"><h2>กู้ไหวไหม</h2><span class="sub">ภาระผ่อนทั้งหมดไม่เกิน 40% ของรายได้ · วงเงินกู้ราว ค่าผ่อนได้ × 150</span></div>
+      <dl class="kv">
+        <dt>ผ่อนได้สูงสุด</dt><dd id="aMax"></dd>
+        <dt>วงเงินกู้โดยประมาณ</dt><dd id="aLimit"></dd>
+        <dt>ยอดที่ต้องกู้</dt><dd id="aLoan"></dd>
+        <dt>รายได้ขั้นต่ำสำหรับห้องนี้</dt><dd id="aNeed"></dd>
+      </dl>
+      <div class="status" id="aStatus"></div>
+      <p class="small muted">ควรมีเงินสำรองอย่างน้อย 6 เดือนก่อนซื้อ และ "กู้ได้" ไม่ได้แปลว่า "ควรซื้อ"</p>
+    </div>
+    <div class="card">
+      <div class="sec-head"><h2>ผ่อนให้หมดเร็วขึ้น</h2><span class="sub">กู้ 30 ปีไม่จำเป็นต้องผ่อน 30 ปี ลองผ่อนเท่าค่าเช่าที่เคยจ่าย</span></div>
+      <div class="mini">
+        <div class="f"><label for="payX">ผ่อนเดือนละ</label><div class="inp"><input id="payX" inputmode="numeric" autocomplete="off"><span>บาท</span></div></div>
+        <div class="f"><label for="stepUp">เพิ่มค่างวดทุกปี</label><div class="inp"><input id="stepUp" inputmode="decimal" autocomplete="off"><span>%/ปี</span></div></div>
+      </div>
+      <div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="tile"><span class="lab">ผ่อนหมดใน</span><span class="big" id="pYears"></span></div>
+        <div class="tile"><span class="lab">ดอกเบี้ยที่ประหยัดได้</span><span class="big" id="pSave"></span></div>
+      </div>
+      <div class="table-scroll"><table id="payTable"></table></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head"><h2>ข้อมูลที่ใช้คำนวณ</h2><span class="sub">กดแก้เพื่อกลับไปขั้นนั้น</span></div>
+    <div class="inputs-sum" id="inputsSum"></div>
+  </div>
+
+  <div class="notes">
+    <p><strong style="color:var(--color-ink)">ข้อจำกัดของกฎ 5%</strong></p>
+    <ul>
+      <li>ไม่ได้คิดราคาห้องที่อาจขึ้นหรือลงในอนาคต (ปรับได้ที่ขั้นที่ 5 ช่อง "ราคาห้องเปลี่ยน")</li>
+      <li>ถ้าไม่รีไฟแนนซ์เลย กฎจะกลายเป็นราว 7–8% เพราะดอกเบี้ยลอยตัวแพงกว่ามาก</li>
+      <li>ตัวเลขไม่ได้บอกเรื่องความยืดหยุ่นของการเช่า หรือความสบายใจของการมีบ้านเป็นของตัวเอง</li>
+    </ul>
+    <p>อิงสูตรจากไฟล์ Excel และคลิป <a href="https://youtu.be/nmIzH54WGCU" target="_blank" rel="noopener">เช่า vs ซื้อบ้าน ใครรวยกว่ากัน? | กฎ 5%</a> · ใช้เพื่อดูภาพตัวเลข ไม่ใช่คำแนะนำการลงทุน</p>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<nav class="dock" aria-label="ไปขั้นถัดไป">
+  <div class="dock-in">
+    <button class="btn" id="back" type="button">← ย้อนกลับ</button>
+    <div class="mid"><span class="verdict-chip" id="dockChip"><i></i><span></span></span></div>
+    <button class="btn primary" id="next" type="button">ถัดไป →</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+/* ---------- state ---------- */
+const DEF={price:1090000,size:33,feeSqm:35,rent:6000,down:0,term:30,avgRate:3.5,cash:35000,ret:10,
+  r1:3,promoY:3,r2:3.5,repair:0.5,tax:0,freeY1:true,rentG:2,feeG:2,priceG:0,sell:3,
+  income:18500,debt:0,payX:6000,stepUp:0};
+const PCT=new Set(['down','avgRate','ret','r1','r2','repair','rentG','feeG','priceG','sell','stepUp']);
+const MONEY=new Set(['price','rent','cash','income','debt','payX']);
+const KEY='rentOrBuy.v2';
+let state={...DEF}, touched=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){state={...DEF,...s.state};touched=!!s.touched;}}catch(e){}
+let scenario=0, current='1';
+const STEPS=['1','2','3','4','5','overview'];
+
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const baht=n=>fmt(Math.round(n))+' ฿';
+const pct=(n,d=2)=>fmt(n*100,d)+'%';
+const money=n=>{const a=Math.abs(n); if(a>=1e6) return (n/1e6).toLocaleString('th-TH',{maximumFractionDigits:2})+' ล้าน'; return fmt(Math.round(n));};
+function pmt(r,n,pv){ if(n<=0) return 0; return r===0?pv/n:pv*r/(1-Math.pow(1+r,-n)); }
+function inputs(){const o={}; for(const k in state){o[k]=(PCT.has(k)?state[k]/100:state[k]);} return o;}
+
+/* ---------- math (mirrors the Excel workbook) ---------- */
+function calc(I){
+  const loan=I.price*(1-I.down), downAmt=I.price*I.down, feeM=I.size*I.feeSqm;
+  const parts=[
+    {k:'ดอกเบี้ย',s:'ยอดกู้ × ดอกเบี้ยเฉลี่ย '+pct(I.avgRate,1)+' ÷ 12',v:loan*I.avgRate/12},
+    {k:'ค่าส่วนกลาง',s:fmt(I.size)+' ตร.ม. × '+fmt(I.feeSqm)+' บาท',v:feeM},
+    {k:'ค่าซ่อม + ประกัน',s:'ราคาห้อง × '+pct(I.repair,1)+' ÷ 12',v:I.price*I.repair/12},
+    {k:'ภาษีที่ดินฯ',s:I.tax?'ตามที่ใส่':'บ้านหลังหลักที่อยู่เอง = 0',v:I.tax},
+    {k:'ค่าเสียโอกาส',s:'(เงินดาวน์ + เงินสดวันแรก) × '+pct(I.ret,0)+' ÷ 12',v:(downAmt+I.cash)*I.ret/12},
+  ];
+  const exact=parts.reduce((a,p)=>a+p.v,0);
+  const rule5=I.price*0.05/12;
+  const exactPct=I.price>0?exact*12/I.price:0;
+  const noRefiPct=I.price>0?(feeM*12/I.price)+I.repair+(I.tax*12/I.price)+(1-I.down)*0.05+I.down*I.ret:0;
+  const pay=pmt(I.r1/12,I.term*12,loan);
+  const prin1=pay-loan*I.r1/12;
+  const yieldR=I.price>0?I.rent*12/I.price:0;
+  const n=I.term*12,k=I.promoY*12; let payAfter=null;
+  if(k<n){let b=loan;for(let m=0;m<k;m++){b-=pay-b*I.r1/12;} payAfter=pmt(I.r2/12,n-k,b);}
+  return {loan,downAmt,feeM,parts,exact,rule5,exactPct,noRefiPct,pay,prin1,yieldR,payAfter};
+}
+function simulate(I,ov){
+  const rent0=ov.rent??I.rent, r2=ov.r2??I.r2, pg=ov.priceG??I.priceG;
+  const mr=Math.pow(1+I.ret,1/12)-1, n=I.term*12, loan=I.price*(1-I.down), downAmt=I.price*I.down, feeM=I.size*I.feeSqm;
+  let bal=loan,pay=0,prev=null,invR=0,invB=0;
+  const years=[{y:0,renter:downAmt,buyer:I.price*(1-I.sell)-loan}];
+  for(let m=1;m<=n;m++){
+    const y=Math.ceil(m/12), rate=y<=I.promoY?I.r1:r2;
+    if(bal<=0.01) pay=0; else if(m===1||rate!==prev) pay=pmt(rate/12,n-m+1,bal);
+    prev=rate;
+    const intr=bal*rate/12; bal-=pay-intr;
+    const rentM=rent0*Math.pow(1+I.rentG,y-1);
+    const fee=(I.freeY1&&y===1)?0:feeM*Math.pow(1+I.feeG,y-1);
+    const value=I.price*Math.pow(1+pg,y-1);
+    const buyOut=pay+fee+value*I.repair/12+I.tax;
+    invR=(m===1?downAmt*(1+mr):invR*(1+mr))+Math.max(buyOut-rentM,0);
+    invB=(m===1?0:invB*(1+mr))+Math.max(rentM-buyOut,0);
+    if(m%12===0) years.push({y,renter:invR,buyer:invB+value*(1-I.sell)-Math.max(bal,0)});
+  }
+  return years;
+}
+function payoff(I,P,step){
+  let bal=I.price*(1-I.down), m=0, interest=0;
+  while(bal>0.01 && m<12*80){
+    m++; const y=Math.ceil(m/12), rate=y<=I.promoY?I.r1:I.r2;
+    const p=P*Math.pow(1+step,y-1), intr=bal*rate/12;
+    if(p<=intr) return {months:Infinity,interest:Infinity};
+    interest+=intr; bal-=Math.min(p-intr,bal);
+  }
+  return {months:m,interest};
+}
+function baseInterest(I){
+  const n=I.term*12; let bal=I.price*(1-I.down),pay=0,prev=null,tot=0;
+  for(let m=1;m<=n;m++){const y=Math.ceil(m/12),rate=y<=I.promoY?I.r1:I.r2;
+    if(m===1||rate!==prev) pay=pmt(rate/12,n-m+1,bal); prev=rate;
+    const intr=bal*rate/12; tot+=intr; bal-=pay-intr;}
+  return tot;
+}
+const ym=m=>{ if(!isFinite(m)) return 'ผ่อนไม่พอดอกเบี้ย'; const y=Math.floor(m/12),r=m%12; return y+' ปี'+(r?' '+r+' เดือน':''); };
+function verdictOf(I,C){
+  const lo=I.price*0.045/12, hi=I.price*0.055/12, gap=I.rent-C.exact;
+  if(I.rent>hi) return {cls:'buy',txt:'ซื้อคุ้มกว่า',gap};
+  if(I.rent<lo) return {cls:'rent',txt:'เช่าคุ้มกว่า',gap};
+  return {cls:'mid',txt:gap>0?'ก้ำกึ่ง เอียงไปทางซื้อ':'ก้ำกึ่ง เอียงไปทางเช่า',gap};
+}
+function afford(I,C){
+  const maxPay=I.income*0.4-I.debt, limit=Math.max(maxPay,0)*150, need=C.loan/150/0.4+I.debt;
+  let cls,txt;
+  if(limit>=C.loan && I.income>=need*1.35){cls='ok';txt='กู้ไหว และยังเหลือที่ว่างสำหรับหนี้อื่นในอนาคต';}
+  else if(limit>=C.loan){cls='mid';txt='กู้ไหว แต่ค่อนข้างตึง ถ้ามีรายได้ราว '+fmt(Math.round(need*1.4/1000)*1000)+'–'+fmt(Math.round(need*1.65/1000)*1000)+' บาทจะสบายกว่า';}
+  else {cls='bad';txt='วงเงินอาจไม่พอ ขาดอีกราว '+fmt(Math.round(C.loan-limit))+' บาท ลองลดหนี้อื่น เพิ่มรายได้ หรือวางเงินดาวน์';}
+  return {maxPay,limit,need,cls,txt};
+}
+
+/* ---------- render ---------- */
+function render(){
+  const I=inputs(), C=calc(I), V=verdictOf(I,C), A=afford(I,C);
+  $('sampleNote').hidden=touched;
+  // step peeks
+  $('p1Rule').innerHTML=fmt(Math.round(C.rule5))+'<small>บาท/เดือน</small>';
+  $('p1Formula').textContent=fmt(I.price)+' × 5% ÷ 12';
+  $('p2Box').className='peek '+V.cls;
+  $('p2Verdict').textContent=V.txt;
+  $('p2Line').textContent='ค่าเช่า '+fmt(I.rent)+' ฿ เทียบจุดคุ้มทุน '+fmt(Math.round(C.rule5))+' ฿ · ค่าเช่าคิดเป็น '+pct(C.yieldR)+' ของราคาห้องต่อปี';
+  $('p3Loan').textContent=baht(C.loan);
+  $('p3Pay').textContent=baht(C.pay);
+  $('p3AfterK').textContent=C.payAfter?'หลังรีไฟแนนซ์ (ปีที่ '+(I.promoY+1)+')':'ดอกเบี้ยคงที่ทั้งสัญญา';
+  $('p3After').textContent=C.payAfter?baht(C.payAfter):'–';
+  $('p3Int').textContent='ดอกเบี้ยจ่ายทิ้งเฉลี่ยราว '+fmt(Math.round(C.parts[0].v))+' บาท/เดือน (ยอดกู้ × '+pct(I.avgRate,1)+' ÷ 12)';
+  $('p4Buy').textContent=baht(C.exact);
+  $('p4Rent').textContent=baht(I.rent);
+  $('p4Box').className='peek '+(V.gap>=0?'buy':'rent');
+  $('p4Line').textContent=V.gap>=0?'ซื้อเสียเงินทิ้งน้อยกว่าเช่าเดือนละ '+fmt(Math.round(V.gap))+' บาท':'ซื้อเสียเงินทิ้งมากกว่าเช่าเดือนละ '+fmt(Math.round(-V.gap))+' บาท';
+  $('p5Box').className='peek '+(A.cls==='ok'?'buy':A.cls==='mid'?'mid':'rent');
+  $('p5Verdict').textContent=A.cls==='bad'?'อาจกู้ไม่ผ่าน':A.cls==='mid'?'กู้ไหว แต่ตึง':'กู้ไหว';
+  $('p5Line').textContent='ผ่อนได้สูงสุด '+fmt(Math.round(Math.max(A.maxPay,0)))+' ฿/เดือน · วงเงินราว '+money(A.limit)+' บาท · ต้องกู้ '+money(C.loan)+' บาท';
+  // dock chip
+  const chip=$('dockChip'); chip.className='verdict-chip '+V.cls;
+  chip.querySelector('span').textContent=V.txt+' · ค่าเช่า '+fmt(I.rent)+' vs ต้นทุนจริง '+fmt(Math.round(C.exact));
+
+  // overview
+  $('ovVerdict').className='verdict '+V.cls;
+  $('ovBig').textContent=V.txt;
+  $('ovWhy').innerHTML=V.gap>=0
+    ?'คนเช่าเสียเงินทิ้งเดือนละ <span class="num">'+fmt(I.rent)+'</span> บาท คนซื้อเสียทิ้งจริงราว <span class="num">'+fmt(Math.round(C.exact))+'</span> บาท ซื้อจึงประหยัดกว่าเดือนละ <strong class="num">'+fmt(Math.round(V.gap))+'</strong> บาท'
+    :'คนซื้อเสียเงินทิ้งจริงราว <span class="num">'+fmt(Math.round(C.exact))+'</span> บาทต่อเดือน มากกว่าค่าเช่า <span class="num">'+fmt(I.rent)+'</span> บาท เช่าจึงถูกกว่าเดือนละ <strong class="num">'+fmt(Math.round(-V.gap))+'</strong> บาท';
+  $('ovYield').textContent='ค่าเช่าคิดเป็น '+pct(C.yieldR)+' ของราคาห้องต่อปี (Yield) · ต้นทุนจริงของห้องนี้คิดเป็น '+pct(C.exactPct)+' ต่อปี';
+  $('kRent').textContent=baht(I.rent); $('kRule').textContent=baht(C.rule5); $('kExact').textContent=baht(C.exact); $('kPct').textContent=pct(C.exactPct);
+  $('kDiffK').textContent=V.gap>=0?'ซื้อประหยัดกว่าเช่า':'เช่าประหยัดกว่าซื้อ'; $('kDiff').textContent=baht(Math.abs(V.gap));
+  drawRuler(I,C);
+  const maxV=Math.max(I.rent,C.exact)||1; let h='';
+  C.parts.forEach(p=>{h+='<div class="lrow"><span class="lbl">'+p.k+'<small>'+p.s+'</small></span><span class="bar"><i style="width:'+(p.v/maxV*100).toFixed(2)+'%"></i></span><span class="v num">'+fmt(Math.round(p.v))+'</span></div>';});
+  h+='<div class="lrow sum"><span class="lbl">รวม ฝั่งซื้อ</span><span class="bar"><i style="width:'+(C.exact/maxV*100).toFixed(2)+'%"></i></span><span class="v num">'+fmt(Math.round(C.exact))+'</span></div>';
+  h+='<div class="lrow rent sum"><span class="lbl">ค่าเช่า ฝั่งเช่า<small>จ่ายแล้วหายทั้งก้อน</small></span><span class="bar"><i style="width:'+(I.rent/maxV*100).toFixed(2)+'%"></i></span><span class="v num">'+fmt(Math.round(I.rent))+'</span></div>';
+  $('ledger').innerHTML=h;
+  $('tPay').textContent=baht(C.pay);
+  $('tPaySub').textContent=C.payAfter?('หลังรีไฟแนนซ์ราว '+fmt(Math.round(C.payAfter))+' ฿'):'ดอกเบี้ย '+pct(I.r1,2);
+  $('tPrin').textContent=baht(C.prin1);
+  $('tNoRefi').textContent=pct(C.noRefiPct);
+  $('tNoRefiSub').textContent='จุดคุ้มทุนราว '+fmt(Math.round(I.price*C.noRefiPct/12))+' ฿/เดือน';
+
+  const ov=scenario===1?{rent:4500}:scenario===2?{r2:0.055,priceG:-0.01}:{};
+  raceData=simulate(I,ov);
+  const last=raceData[raceData.length-1], lead=last.buyer-last.renter;
+  let cross=null; for(let i=1;i<raceData.length;i++){ if((raceData[i].buyer>raceData[i].renter)!==(raceData[i-1].buyer>raceData[i-1].renter)) cross=raceData[i].y; }
+  $('raceTiles').innerHTML='<div class="tile"><span class="lab">คนซื้อ ปีที่ '+last.y+'</span><span class="big">'+money(last.buyer)+'</span></div>'+
+    '<div class="tile"><span class="lab">คนเช่า ปีที่ '+last.y+'</span><span class="big">'+money(last.renter)+'</span></div>'+
+    '<div class="tile"><span class="lab">'+(lead>=0?'คนซื้อนำ':'คนเช่านำ')+'</span><span class="big">'+money(Math.abs(lead))+'</span><span class="lab">'+(cross!==null&&cross>1?'แซงขึ้นนำในปีที่ '+cross:'นำตั้งแต่ปีแรก')+'</span></div>';
+  if(current==='overview') drawChart();
+  let t='<thead><tr><th>ปีที่</th><th>คนเช่า</th><th>คนซื้อ</th><th>ส่วนต่าง</th></tr></thead><tbody>';
+  raceData.slice(1).forEach(r=>{t+='<tr><td>'+r.y+'</td><td class="num">'+fmt(Math.round(r.renter))+'</td><td class="num">'+fmt(Math.round(r.buyer))+'</td><td class="num">'+fmt(Math.round(r.buyer-r.renter))+'</td></tr>';});
+  $('raceTable').innerHTML=t+'</tbody>';
+
+  $('aMax').textContent=baht(Math.max(A.maxPay,0)); $('aLimit').textContent=baht(A.limit); $('aLoan').textContent=baht(C.loan); $('aNeed').textContent=baht(A.need);
+  $('aStatus').className='status '+A.cls; $('aStatus').innerHTML='<span class="ic">'+(A.cls==='ok'?'✓':A.cls==='mid'?'!':'✕')+'</span><span>'+A.txt+'</span>';
+
+  const base=baseInterest(I), po=payoff(I,I.payX,I.stepUp);
+  $('pYears').textContent=ym(po.months);
+  $('pSave').textContent=isFinite(po.interest)?baht(Math.max(base-po.interest,0)):'–';
+  const p10=pmt(I.r1/12,120,C.loan);
+  const rows=[['ผ่อนขั้นต่ำ',C.pay,null],['เท่าค่าเช่า',I.rent,0],['เท่าค่าเช่า +10%/ปี',I.rent,0.10],['ตั้งเป้าหมดใน 10 ปี',p10,0]];
+  let pt='<thead><tr><th>แบบผ่อน</th><th>เดือนแรก</th><th>หมดใน</th></tr></thead><tbody>';
+  rows.forEach(r=>{const mo=r[2]===null?I.term*12:payoff(I,r[1],r[2]).months;pt+='<tr><td>'+r[0]+'</td><td class="num">'+fmt(Math.round(r[1]))+'</td><td>'+ym(mo)+'</td></tr>';});
+  $('payTable').innerHTML=pt+'</tbody>';
+
+  const S=[
+    ['1','ห้อง',[['ราคาห้อง',baht(I.price)],['ขนาด',fmt(I.size,I.size%1?1:0)+' ตร.ม.'],['ค่าส่วนกลาง',fmt(I.feeSqm)+' ฿/ตร.ม. ('+fmt(Math.round(C.feeM))+' ฿/เดือน)']]],
+    ['2','ค่าเช่า',[['ค่าเช่า',baht(I.rent)+'/เดือน']]],
+    ['3','เงินกู้',[['เงินดาวน์',pct(I.down,0)],['ระยะกู้',I.term+' ปี'],['ดอกเบี้ยโปร',pct(I.r1,2)+' · '+I.promoY+' ปี'],['หลังรีไฟแนนซ์',pct(I.r2,2)],['เฉลี่ยทั้งสัญญา',pct(I.avgRate,2)]]],
+    ['4','ค่าใช้จ่ายเจ้าของ',[['เงินสดวันแรก',baht(I.cash)],['ค่าซ่อม + ประกัน',pct(I.repair,1)+'/ปี'],['ภาษีที่ดินฯ',baht(I.tax)+'/เดือน'],['ค่าใช้จ่ายตอนขาย',pct(I.sell,1)],['ฟรีส่วนกลางปีแรก',I.freeY1?'ใช่':'ไม่']]],
+    ['5','รายได้และอนาคต',[['รายได้',baht(I.income)],['หนี้อื่น',baht(I.debt)+'/เดือน'],['ผลตอบแทนลงทุน',pct(I.ret,1)],['ค่าเช่าขึ้น',pct(I.rentG,1)+'/ปี'],['ส่วนกลางขึ้น',pct(I.feeG,1)+'/ปี'],['ราคาห้องเปลี่ยน',pct(I.priceG,1)+'/ปี']]]];
+  $('inputsSum').innerHTML=S.map(([n,t,rows])=>'<div class="isum"><div class="isum-h"><b>'+n+' · '+t+'</b><button type="button" class="linkbtn" data-go="'+n+'">แก้</button></div><dl>'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl></div>').join('');
+  document.querySelectorAll('.chips[data-for]').forEach(g=>{const k=g.dataset.for;g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.v===state[k])));});
+}
+
+/* ruler */
+function drawRuler(I,C){
+  const svg=$('ruler'), W=800, pad=24;
+  const vmax=Math.max(I.rent,C.rule5,C.exact,I.price*0.055/12)*1.18||1, x=v=>pad+(W-2*pad)*Math.min(v/vmax,1);
+  const lo=x(I.price*0.045/12), hi=x(I.price*0.055/12);
+  let s='<rect x="'+pad+'" y="40" width="'+(W-2*pad)+'" height="10" rx="5" fill="var(--color-wash)"/>';
+  s+='<rect x="'+lo+'" y="40" width="'+Math.max(hi-lo,2)+'" height="10" fill="var(--color-warn-wash)" stroke="var(--color-warn)" stroke-width="1" stroke-dasharray="3 3"/>';
+  const mk=(v,label,color,above,bold)=>{const X=x(v),a=X>W-120?'end':X<120?'start':'middle';
+    return '<line x1="'+X+'" x2="'+X+'" y1="'+(above?28:40)+'" y2="'+(above?50:62)+'" stroke="'+color+'" stroke-width="2"/>'+
+      '<circle cx="'+X+'" cy="45" r="'+(bold?7:5)+'" fill="'+color+'" stroke="var(--color-surface)" stroke-width="2"/>'+
+      '<text x="'+X+'" y="'+(above?20:82)+'" text-anchor="'+a+'" font-size="13" fill="var(--color-ink)" font-family="var(--font-body)"'+(bold?' font-weight="600"':'')+'>'+label+' '+fmt(Math.round(v))+'</text>';};
+  const close=Math.abs(x(C.rule5)-x(C.exact))<150;
+  s+=mk(C.rule5,'กฎ 5%','var(--color-ink-2)',false,false);
+  s+=mk(C.exact,'ต้นทุนจริง','var(--color-buy)',close,false);
+  s+=mk(I.rent,'ค่าเช่า','var(--color-rent)',!close,true);
+  svg.innerHTML=s;
+}
+
+/* race chart */
+let raceData=[];
+function drawChart(){
+  const box=$('chartBox'), svg=$('chart'); if(!box.clientWidth) return;
+  const W=Math.max(box.clientWidth,280), H=W<520?260:320;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('height',H);
+  const m={l:56,r:14,t:14,b:30}, iw=W-m.l-m.r, ih=H-m.t-m.b, d=raceData, n=d[d.length-1].y;
+  let lo=Math.min(0,...d.map(r=>Math.min(r.renter,r.buyer))), hi=Math.max(...d.map(r=>Math.max(r.renter,r.buyer)));
+  const step=niceStep((hi-lo)/4); lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step||step;
+  const X=y=>m.l+iw*y/n, Y=v=>m.t+ih*(1-(v-lo)/(hi-lo));
+  let s='';
+  for(let v=lo;v<=hi+1e-6;v+=step) s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--color-rule)" stroke-width="1"'+(Math.abs(v)<1e-6?'':' stroke-dasharray="2 4"')+'/><text x="'+(m.l-8)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11.5" fill="var(--color-ink-2)" font-family="var(--font-data)">'+axisMoney(v)+'</text>';
+  const xt=n<=10?1:5, tk=[]; for(let y=0;y<n;y+=xt) if(n-y>=xt*0.6) tk.push(y); tk.push(n);
+  tk.forEach(y=>{const last=y===n; s+='<text x="'+X(y)+'" y="'+(H-8)+'" text-anchor="'+(last?'end':y===0?'start':'middle')+'" font-size="11.5" fill="var(--color-ink-2)" font-family="var(--font-data)">'+y+(last?' ปี':'')+'</text>';});
+  const path=k=>d.map((r,i)=>(i?'L':'M')+X(r.y).toFixed(1)+' '+Y(r[k]).toFixed(1)).join(' ');
+  s+='<path d="'+path('buyer')+' L'+X(n)+' '+Y(Math.max(lo,0))+' L'+X(0)+' '+Y(Math.max(lo,0))+'Z" fill="var(--color-buy)" opacity=".08"/>';
+  s+='<path d="'+path('renter')+'" fill="none" stroke="var(--color-rent)" stroke-width="2" stroke-linejoin="round"/>';
+  s+='<path d="'+path('buyer')+'" fill="none" stroke="var(--color-buy)" stroke-width="2" stroke-linejoin="round"/>';
+  const L=d[d.length-1];
+  s+='<circle cx="'+X(n)+'" cy="'+Y(L.buyer)+'" r="4.5" fill="var(--color-buy)" stroke="var(--color-surface)" stroke-width="2"/><circle cx="'+X(n)+'" cy="'+Y(L.renter)+'" r="4.5" fill="var(--color-rent)" stroke="var(--color-surface)" stroke-width="2"/>';
+  s+='<g id="hov" style="display:none"><line id="hl" y1="'+m.t+'" y2="'+(m.t+ih)+'" stroke="var(--color-ink-2)" stroke-width="1"/><circle id="hb" r="5" fill="var(--color-buy)" stroke="var(--color-surface)" stroke-width="2"/><circle id="hr" r="5" fill="var(--color-rent)" stroke="var(--color-surface)" stroke-width="2"/></g>';
+  s+='<rect id="hit" x="'+m.l+'" y="0" width="'+iw+'" height="'+H+'" fill="transparent"/>';
+  svg.innerHTML=s;
+  const tip=$('tip'), g=svg.querySelector('#hov');
+  const move=ev=>{const rect=svg.getBoundingClientRect(), px=(ev.clientX-rect.left)*(W/rect.width);
+    const y=Math.max(0,Math.min(n,Math.round((px-m.l)/iw*n))), r=d[y]; if(!r) return;
+    g.style.display=''; const hl=svg.querySelector('#hl'); hl.setAttribute('x1',X(y)); hl.setAttribute('x2',X(y));
+    const hb=svg.querySelector('#hb'),hr=svg.querySelector('#hr'); hb.setAttribute('cx',X(y));hb.setAttribute('cy',Y(r.buyer));hr.setAttribute('cx',X(y));hr.setAttribute('cy',Y(r.renter));
+    tip.hidden=false; const diff=r.buyer-r.renter;
+    tip.innerHTML='<b>ปีที่ '+y+'</b><div class="r"><span><span class="sw" style="background:var(--color-buy)"></span>คนซื้อ</span><span class="num">'+fmt(Math.round(r.buyer))+'</span></div><div class="r"><span><span class="sw" style="background:var(--color-rent)"></span>คนเช่า</span><span class="num">'+fmt(Math.round(r.renter))+'</span></div><div class="r" style="border-top:1px solid var(--color-rule);margin-top:4px;padding-top:4px"><span>'+(diff>=0?'คนซื้อนำ':'คนเช่านำ')+'</span><span class="num">'+fmt(Math.round(Math.abs(diff)))+'</span></div>';
+    const sx=X(y)*rect.width/W, tw=tip.offsetWidth; let left=sx+12; if(left+tw>rect.width) left=sx-tw-12; tip.style.left=Math.max(0,left)+'px'; tip.style.top='8px';};
+  const hit=svg.querySelector('#hit');
+  hit.addEventListener('pointermove',move); hit.addEventListener('pointerdown',move);
+  hit.addEventListener('pointerleave',()=>{g.style.display='none';tip.hidden=true;});
+}
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1))),f=x/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
+function axisMoney(v){const a=Math.abs(v); if(a>=1e6) return (v/1e6).toLocaleString('th-TH',{maximumFractionDigits:1})+'M'; if(a>=1e3) return (v/1e3).toLocaleString('th-TH',{maximumFractionDigits:0})+'k'; return String(Math.round(v));}
+
+/* ---------- inputs ---------- */
+const showVal=k=>{const v=state[k]; return MONEY.has(k)?fmt(v):String(v);};
+function fill(except){ for(const k in state){const el=$(k); if(!el||el===except) continue; if(el.type==='checkbox') el.checked=!!state[k]; else el.value=showVal(k);} }
+function save(){try{localStorage.setItem(KEY,JSON.stringify({state,touched}));}catch(e){}}
+function setVal(k,v,flash){
+  state[k]=v; touched=true;
+  if(k==='term') state.term=Math.max(1,Math.min(40,Math.round(state.term)));
+  if(k==='promoY') state.promoY=Math.max(0,Math.round(state.promoY));
+  save(); fill(); render();
+  if(flash){const box=$(k)&&$(k).closest('.inp'); if(box){box.classList.add('flash');setTimeout(()=>box.classList.remove('flash'),900);}}
+}
+document.querySelectorAll('input').forEach(el=>{
+  if(!(el.id in state)) return;
+  el.addEventListener('input',()=>{
+    const k=el.id;
+    if(el.type==='checkbox') state[k]=el.checked;
+    else { const v=parseFloat(el.value.replace(/[,\s฿]/g,'')); if(!isFinite(v)) return; state[k]=v; }
+    touched=true; save(); fill(el); render();
+  });
+  el.addEventListener('blur',()=>{ if(el.type!=='checkbox') el.value=showVal(el.id); });
+  el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const vis=[...document.querySelectorAll('section:not([hidden]) .inp input')]; const i=vis.indexOf(el); if(i>=0&&i<vis.length-1) vis[i+1].focus(); else $('next').click(); } });
+});
+document.querySelectorAll('.chips[data-for]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(b) setVal(g.dataset.for,+b.dataset.v,true);}));
+$('reset').addEventListener('click',()=>{state={...DEF};touched=false;save();fill();render();toast('กลับไปใช้ค่าตัวอย่างจากคลิปแล้ว');});
+
+/* ---------- routing ---------- */
+function go(step,focus){
+  if(!STEPS.includes(step)) step='1';
+  current=step;
+  document.querySelectorAll('[data-step]').forEach(s=>s.hidden=s.dataset.step!==step);
+  const i=STEPS.indexOf(step);
+  document.querySelectorAll('#progress li').forEach((li,j)=>{li.classList.toggle('done',j<i);li.classList.toggle('now',j===i);li.querySelector('button').setAttribute('aria-current',j===i?'step':'false');});
+  $('back').disabled=i===0;
+  const nx=$('next');
+  if(step==='overview'){nx.textContent='แก้ข้อมูล';}
+  else nx.textContent=step==='5'?'ดูสรุปผล →':'ถัดไป →';
+  $('back').textContent=step==='overview'?'← ขั้นที่ 5':'← ย้อนกลับ';
+  if(location.hash!=='#step-'+step && !(step==='overview'&&location.hash==='#overview')){
+    try{history.replaceState(null,'',step==='overview'?'#overview':'#step-'+step);}catch(e){}
+  }
+  window.scrollTo({top:0,behavior:'auto'});
+  if(step==='overview') requestAnimationFrame(drawChart);
+  if(focus){const h=document.querySelector('[data-step="'+step+'"] h1'); if(h) h.focus({preventScroll:true});}
+}
+function fromHash(){const h=location.hash.replace('#',''); return h==='overview'?'overview':(h.startsWith('step-')?h.slice(5):'1');}
+$('next').addEventListener('click',()=>{const i=STEPS.indexOf(current); go(current==='overview'?'1':STEPS[i+1],true);});
+$('back').addEventListener('click',()=>{const i=STEPS.indexOf(current); if(i>0) go(STEPS[i-1],true);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) go(b.dataset.go,true);});
+window.addEventListener('hashchange',()=>go(fromHash(),false));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{scenario=+b.dataset.sc;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(current==='overview')drawChart();},120);});
+
+let tt; function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4200);}
+
+/* ---------- OCR: read prices from listing photos (Tesseract.js, loaded on first use) ---------- */
+const TESS_URL='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+let workerP=null, busyKind='sale';
+const found={sale:null,rent:null};
+const statusEl=k=>$(k==='sale'?'statusSale':'statusRent');
+function setStatus(k,msg,p){const el=statusEl(k);el.hidden=false;el.innerHTML='<span>'+msg+'</span>'+(p!=null?'<span class="track"><i style="width:'+Math.round(p*100)+'%"></i></span>':'');}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s);});}
+function getWorker(){
+  if(!workerP) workerP=(async()=>{
+    if(!window.Tesseract){setStatus(busyKind,'กำลังโหลดตัวอ่านภาพ (ครั้งแรกเท่านั้น)…');await loadScript(TESS_URL);}
+    return Tesseract.createWorker('tha+eng',1,{logger:m=>{
+      if(m.status==='recognizing text') setStatus(busyKind,'กำลังอ่านตัวเลขในรูป…',m.progress);
+      else if(/load|init/.test(m.status)) setStatus(busyKind,'กำลังเตรียมภาษาไทย/อังกฤษ…',m.progress);
+    }});
+  })().catch(e=>{workerP=null;throw e;});
+  return workerP;
+}
+function prep(file){return new Promise(res=>{const img=new Image();img.onload=()=>{
+  const k=img.width<1200?Math.min(2.5,1600/img.width):1; if(k===1){res(file);return;}
+  const c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>res(b||file),'image/png');};
+  img.onerror=()=>res(file); img.src=URL.createObjectURL(file);});}
+const THDIG='๐๑๒๓๔๕๖๗๘๙';
+function parseListing(raw){
+  const t=raw.replace(/[๐-๙]/g,d=>THDIG.indexOf(d)).replace(/(\d)\s+(?=[,.]?\d{3}\b)/g,'$1').replace(/(\d)\s*,\s*(\d{3})/g,'$1,$2');
+  const flat=t.replace(/\s+/g,' ');
+  const re=/(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(ล้าน|ลบ\.?|mb|m\b|k\b|พัน|หมื่น)?/gi;
+  const out={price:[],rent:[],size:[],fee:[]}; let m;
+  while((m=re.exec(flat))){
+    let v=parseFloat(m[1].replace(/,/g,'')); if(!isFinite(v)) continue;
+    const u=(m[2]||'').toLowerCase();
+    if(u==='ล้าน'||u.startsWith('ลบ')||u==='m'||u==='mb') v*=1e6; else if(u==='k'||u==='พัน') v*=1e3; else if(u==='หมื่น') v*=1e4;
+    const before=flat.slice(Math.max(0,m.index-28),m.index).toLowerCase(), after=flat.slice(m.index+m[0].length,m.index+m[0].length+18).toLowerCase(), ctx=before+' '+after;
+    const perSqm=/^\s*(บาท)?\s*(\/|ต่อ)\s*(ตร|sq|m2|ตาราง)/.test(after);
+    const isSize=/^\s*(ตร\.?\s*ม|ตรม|sq\.?\s*m|sqm|m2|m²|ตาราง\s*เมตร)/.test(after);
+    if(isSize && v>=15 && v<=500){out.size.push({v,s:5});continue;}
+    if(perSqm){ if(/ส่วนกลาง|common|ค่าบริการ|maint/.test(ctx) && v>=5 && v<=300) out.fee.push({v,s:5}); continue; }
+    if(/ส่วนกลาง|common fee/.test(before) && v>=5 && v<=300){out.fee.push({v,s:3});continue;}
+    if(v>=1500 && v<=300000){
+      let s=1; if(/เช่า|rent|for rent/.test(ctx)) s+=3; if(/(\/|ต่อ)\s*(เดือน|ด\.|month|mo)|เดือนละ|monthly|\/m\b/.test(ctx)) s+=3;
+      if(/มัดจำ|deposit|ล่วงหน้า|ประกัน|ส่วนกลาง|ผ่อน/.test(ctx)) s-=3; if(/บาท|฿|thb/.test(ctx)) s+=1;
+      out.rent.push({v,s});
+    }
+    if(v>=300000 && v<=200000000){
+      let s=1; if(/ราคา|ขาย|sale|price|for sale|เพียง|เริ่ม/.test(ctx)) s+=3; if(/บาท|฿|thb|ล้าน/.test(ctx)||u) s+=1;
+      if(/ต่อ\s*(ตร|sq)|\/\s*(ตร|sq)|ผ่อน|เงินกู้|loan/.test(ctx)) s-=3;
+      out.price.push({v,s});
+    }
+  }
+  for(const k in out){const map=new Map(); out[k].forEach(c=>{const key=Math.round(c.v*100),p=map.get(key);if(!p||c.s>p.s)map.set(key,{v:c.v,s:(p?Math.max(p.s,c.s)+0.5:c.s)});}); out[k]=[...map.values()].sort((a,b)=>b.s-a.s||b.v-a.v).slice(0,5);}
+  return out;
+}
+function guessKind(text,c){
+  const t=text.toLowerCase();
+  const rentW=(t.match(/เช่า|rent|ต่อเดือน|\/เดือน|เดือนละ|month/g)||[]).length, saleW=(t.match(/ขาย|sale|ราคาขาย|ล้าน|โอน|ผ่อน/g)||[]).length;
+  if(c.price.length && !c.rent.some(r=>r.s>=4)) return 'sale';
+  if(!c.price.length && c.rent.length) return 'rent';
+  return saleW>=rentW?'sale':'rent';
+}
+const FIELDS={sale:[['price','ราคาขาย','บาท','price'],['size','ขนาดห้อง','ตร.ม.','size'],['feeSqm','ค่าส่วนกลาง','฿/ตร.ม.','fee']],rent:[['rent','ค่าเช่า','฿/เดือน','rent']]};
+function renderFound(kind){
+  const f=found[kind], box=$(kind==='sale'?'foundSale':'foundRent'); if(!f){box.hidden=true;return;}
+  let h='', any=false;
+  FIELDS[kind].forEach(([k,label,unit,src])=>{const list=f.cands[src]; if(!list.length) return; any=true;
+    h+='<div class="found-row"><span class="lab">'+label+' ('+unit+') · ตัวเลขที่อ่านเจอ กดเพื่อใช้</span><div class="chips">'+list.map(c=>'<button type="button" class="chip" data-k="'+k+'" data-v="'+c.v+'" aria-pressed="'+(state[k]===Math.round(c.v*100)/100)+'"><span class="num">'+fmt(c.v,c.v%1?1:0)+'</span></button>').join('')+'</div></div>';});
+  if(!any) h+='<div class="status mid"><span class="ic">!</span><span>อ่าน'+(kind==='sale'?'ราคาขาย':'ค่าเช่า')+'จากรูปไม่เจอ ลองครอปให้เห็นตัวเลขชัดขึ้น หรือพิมพ์เองด้านล่าง</span></div>';
+  h+='<details class="raw"><summary>ข้อความที่อ่านได้จากรูป</summary><pre></pre></details>';
+  box.innerHTML=h; box.hidden=false; box.querySelector('pre').textContent=f.text.trim()||'(ไม่มีข้อความ)';
+  box.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{setVal(b.dataset.k,Math.round(+b.dataset.v*100)/100,true);renderFound(kind);}));
+}
+async function handleFile(kind,file){
+  if(!file||!/^image\//.test(file.type)){toast('ไฟล์นี้ไม่ใช่รูปภาพ ลองใช้ไฟล์ .jpg หรือ .png');return;}
+  const url=URL.createObjectURL(file);
+  busyKind=kind==='auto'?(current==='2'?'rent':'sale'):kind;
+  const drops=kind==='auto'?[$('dropSale'),$('dropRent')]:[$(kind==='sale'?'dropSale':'dropRent')];
+  if(kind!=='auto'){const img=drops[0].querySelector('img');img.src=url;img.hidden=false;}
+  drops.forEach(d=>d.classList.add('busy'));
+  if(kind==='auto') toast('กำลังอ่านรูป…');
+  try{
+    const w=await getWorker(), blob=await prep(file), {data}=await w.recognize(blob);
+    const text=data.text||'', cands=parseListing(text);
+    if(kind==='auto'){kind=guessKind(text,cands);const img=$(kind==='sale'?'dropSale':'dropRent').querySelector('img');img.src=url;img.hidden=false;}
+    found[kind]={text,cands};
+    const auto=[], r2=v=>Math.round(v*100)/100;
+    if(kind==='sale'){ if(cands.price[0]){state.price=r2(cands.price[0].v);auto.push('ราคา '+fmt(cands.price[0].v));}
+      if(cands.size[0]){state.size=r2(cands.size[0].v);auto.push(fmt(cands.size[0].v)+' ตร.ม.');}
+      if(cands.fee[0]){state.feeSqm=r2(cands.fee[0].v);auto.push('ส่วนกลาง '+fmt(cands.fee[0].v)+' ฿/ตร.ม.');} }
+    else if(cands.rent[0]){state.rent=r2(cands.rent[0].v);auto.push('ค่าเช่า '+fmt(cands.rent[0].v)+' ฿');}
+    if(auto.length){touched=true;save();fill();render();}
+    const name=kind==='sale'?'ประกาศขาย':'ประกาศเช่า';
+    const msg=auto.length?'อ่านเป็น'+name+' · ใส่ให้แล้ว: '+auto.join(' · '):'อ่าน'+name+'เสร็จแล้ว แต่ยังไม่แน่ใจว่าตัวเลขไหนคือราคา';
+    setStatus(kind,msg+(auto.length?' ถ้าไม่ถูก เลือกตัวเลขอื่นด้านล่าง':''));
+    renderFound(kind);
+    if((kind==='sale'&&current!=='1')||(kind==='rent'&&current!=='2')) toast(msg+' (ดูหรือแก้ได้ที่ขั้นที่ '+(kind==='sale'?1:2)+')');
+  }catch(e){
+    setStatus(busyKind,'อ่านรูปไม่สำเร็จ ตรวจว่าต่ออินเทอร์เน็ตอยู่ (ครั้งแรกต้องโหลดตัวอ่านภาพ) แล้วลองอีกครั้ง');
+    toast('อ่านรูปไม่สำเร็จ ลองอีกครั้ง');
+  }finally{drops.forEach(d=>d.classList.remove('busy'));}
+}
+document.addEventListener('paste',e=>{
+  const items=[...((e.clipboardData&&e.clipboardData.items)||[])], it=items.find(i=>i.kind==='file'&&/^image\//.test(i.type));
+  if(!it){ if(!(e.target&&e.target.tagName==='INPUT')) toast('ในคลิปบอร์ดไม่มีรูป ลองคลิกขวาที่รูปแล้วเลือก "คัดลอกรูปภาพ" หรือแคปหน้าจอ (Win+Shift+S)'); return; }
+  e.preventDefault(); const file=it.getAsFile(); if(!file) return;
+  handleFile(current==='1'?'sale':current==='2'?'rent':'auto',file);
+});
+[['sale','dropSale','fileSale'],['rent','dropRent','fileRent']].forEach(([kind,d,f])=>{
+  const drop=$(d), inp=$(f);
+  inp.addEventListener('change',()=>{handleFile(kind,inp.files[0]);inp.value='';});
+  drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click();}});
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over');});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');handleFile(kind,e.dataTransfer.files[0]);});
+});
+
+fill(); render(); go(fromHash(),false);
+window.__t={calc,simulate,payoff,inputs,parseListing,verdictOf,afford};
+})();
+</script>
+</body>
+</html>
